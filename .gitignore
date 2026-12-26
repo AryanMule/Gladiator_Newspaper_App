@@ -1,0 +1,5 @@
+/cleaned_data/auth.db
+/cleaned_data/auth.db-*
+/backend/.env
+__pycache__/
+.venv/

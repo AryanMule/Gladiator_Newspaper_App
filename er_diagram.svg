@@ -1,0 +1,1892 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2566 2530" width="2566" height="2530" role="img" aria-label="Gladiator Newspaper App Database ER Diagram">
+  <title>Gladiator Newspaper App — Database ER Diagram (cleaned_data/newspaper.db)</title>
+  <desc>Complete Entity-Relationship diagram for all 33 SQLite tables, 17 declared foreign keys, logical view-level joins, row counts, and 31 analytical views.</desc>
+  <defs>
+    <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.05" fill="#DCE3EE"/>
+    </pattern>
+    <linearGradient id="bannerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#312E81"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-6%" y="-6%" width="112%" height="114%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="blur"/>
+      <feOffset in="blur" dx="0" dy="2" result="offsetBlur"/>
+      <feColorMatrix in="offsetBlur" type="matrix" values="0 0 0 0 0.06  0 0 0 0 0.09  0 0 0 0 0.16  0 0 0 0.09 0" result="shadow"/>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="zoneShadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.8" result="blur"/>
+      <feOffset in="blur" dx="0" dy="1" result="offsetBlur"/>
+      <feColorMatrix in="offsetBlur" type="matrix" values="0 0 0 0 0.06  0 0 0 0 0.09  0 0 0 0 0.16  0 0 0 0.04 0" result="shadow"/>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .sans { font-family: 'Noto Sans', 'Liberation Sans', 'Inter', system-ui, -apple-system, sans-serif; }
+    .mono { font-family: 'Liberation Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+
+  <!-- Background -->
+  <rect width="2566" height="2530" fill="#F6F8FB"/>
+  <rect width="2566" height="2530" fill="url(#dotgrid)"/>
+
+
+  <!-- Header Banner -->
+  <g>
+    <rect x="28" y="22" width="2510" height="128" rx="14" fill="url(#bannerGrad)"/>
+    <text x="58" y="64" class="sans" font-size="27" font-weight="700" fill="#FFFFFF" letter-spacing="-0.3">Gladiator Newspaper App — Database ER Diagram</text>
+    <text x="58" y="90" class="mono" font-size="13" fill="#CBD5E1">cleaned_data/newspaper.db · SQLite · 33 Tables (30 Populated, 3 Empty) · 31 Views · 17 Declared FKs · as_of_date = 2026-12-23</text>
+
+    <!-- Stat Badges -->
+    <g transform="translate(58, 106)">
+      <rect x="0" y="0" width="118" height="24" rx="12" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.22)"/>
+      <text x="59" y="16" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#E0E7FF">7 Domain Groups</text>
+      <rect x="128" y="0" width="136" height="24" rx="12" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.22)"/>
+      <text x="196" y="16" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#DBEAFE">1,670 Work Items</text>
+      <rect x="274" y="0" width="124" height="24" rx="12" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.22)"/>
+      <text x="336" y="16" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#D1FAE5">99 PRs · 46 Teams</text>
+      <rect x="408" y="0" width="146" height="24" rx="12" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.22)"/>
+      <text x="481" y="16" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#FEF3C7">0 FK Check Violations</text>
+    </g>
+
+    <!-- Notation Legend Panel -->
+    <g transform="translate(1536, 36)">
+      <rect x="0" y="0" width="974" height="100" rx="10" fill="rgba(15,23,42,0.45)" stroke="rgba(148,163,184,0.35)"/>
+      <text x="18" y="21" class="sans" font-size="10.5" font-weight="700" fill="#94A3B8" letter-spacing="1.2">NOTATION LEGEND</text>
+
+      <!-- Row 1: Line styles -->
+      <line x1="18" y1="42" x2="66" y2="42" stroke="#818CF8" stroke-width="2.2"/>
+      <text x="74" y="46" class="sans" font-size="11.5" fill="#F1F5F9">Declared SQL FK</text>
+
+      <line x1="196" y1="42" x2="244" y2="42" stroke="#60A5FA" stroke-width="2.2" stroke-dasharray="6,4"/>
+      <text x="252" y="46" class="sans" font-size="11.5" fill="#F1F5F9">Logical / View Join</text>
+
+      <line x1="382" y1="42" x2="430" y2="42" stroke="#2DD4BF" stroke-width="2.2" stroke-dasharray="6,4"/>
+      <text x="438" y="46" class="sans" font-size="11.5" fill="#F1F5F9">repo → team_repo.repo</text>
+
+      <!-- Crow's Foot markers on dark pill -->
+      <line x1="600" y1="42" x2="636" y2="42" stroke="#CBD5E1" stroke-width="1.6"/>
+      <line x1="605" y1="37" x2="605" y2="47" stroke="#CBD5E1" stroke-width="1.7"/>
+      <line x1="609" y1="37" x2="609" y2="47" stroke="#CBD5E1" stroke-width="1.7"/>
+      <text x="644" y="46" class="sans" font-size="11.5" fill="#F1F5F9">1 (Parent)</text>
+
+      <line x1="726" y1="42" x2="764" y2="42" stroke="#CBD5E1" stroke-width="1.6"/>
+      <circle cx="751" cy="42" r="3.1" fill="#1E293B" stroke="#CBD5E1" stroke-width="1.5"/>
+      <path d="M 764 36.5 L 754.5 42 L 764 47.5" fill="none" stroke="#CBD5E1" stroke-width="1.6"/>
+      <text x="772" y="46" class="sans" font-size="11.5" fill="#F1F5F9">0..N (Child)</text>
+
+      <line x1="864" y1="42" x2="896" y2="42" stroke="#CBD5E1" stroke-width="1.6"/>
+      <circle cx="884" cy="42" r="3.1" fill="#1E293B" stroke="#CBD5E1" stroke-width="1.5"/>
+      <line x1="890" y1="37" x2="890" y2="47" stroke="#CBD5E1" stroke-width="1.7"/>
+      <text x="904" y="46" class="sans" font-size="11.5" fill="#F1F5F9">0..1</text>
+
+      <!-- Row 2: Column badges -->
+      <rect x="18" y="64" width="26" height="17" rx="3" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.8"/>
+      <text x="31" y="76" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#92400E">PK</text>
+      <text x="51" y="77" class="sans" font-size="11.5" fill="#E2E8F0">Primary Key</text>
+
+      <rect x="142" y="64" width="26" height="17" rx="3" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.8"/>
+      <text x="155" y="76" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#1E40AF">FK</text>
+      <text x="175" y="77" class="sans" font-size="11.5" fill="#E2E8F0">Declared Foreign Key</text>
+
+      <rect x="316" y="64" width="26" height="17" rx="3" fill="#F1F5F9" stroke="#64748B" stroke-width="0.8" stroke-dasharray="2.5,2"/>
+      <text x="329" y="76" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#334155">fk</text>
+      <text x="349" y="77" class="sans" font-size="11.5" fill="#E2E8F0">Logical Join Key</text>
+
+      <rect x="470" y="64" width="18" height="17" rx="8.5" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+      <text x="479" y="76" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#92400E">S</text>
+      <text x="495" y="77" class="sans" font-size="11.5" fill="#E2E8F0">Joins sprint.sprint_name (17 + work_item)</text>
+
+      <rect x="752" y="64" width="32" height="17" rx="3" fill="#1E293B" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="768" y="76" text-anchor="middle" class="mono" font-size="8.5" fill="#CBD5E1">0r</text>
+      <text x="792" y="77" class="sans" font-size="11.5" fill="#E2E8F0">Empty placeholder table</text>
+    </g>
+  </g>
+
+  <!-- Domain Zone Containers -->
+  <g id="zones">
+
+    <g filter="url(#zoneShadow)">
+      <rect x="80" y="258" width="418" height="1152.5" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+      <path d="M 80 272 Q 80 258 94 258 L 484 258 Q 498 258 498 272 L 498 288 L 80 288 Z" fill="#DBEAFE"/>
+      <circle cx="96" cy="273" r="4.5" fill="#2563EB"/>
+      <text x="108" y="277" class="sans" font-size="11.5" font-weight="700" fill="#1D4ED8" letter-spacing="0.8">WORK ITEMS &amp; FLOW</text>
+      <text x="484" y="276.5" text-anchor="end" class="sans" font-size="9.5" fill="#64748B">Issues, deps &amp; cycle time</text>
+    </g>
+
+    <g filter="url(#zoneShadow)">
+      <rect x="80" y="1452.5" width="418" height="418.0" rx="14" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+      <path d="M 80 1466.5 Q 80 1452.5 94 1452.5 L 484 1452.5 Q 498 1452.5 498 1466.5 L 498 1482.5 L 80 1482.5 Z" fill="#E2E8F0"/>
+      <circle cx="96" cy="1467.5" r="4.5" fill="#475569"/>
+      <text x="108" y="1471.5" class="sans" font-size="11.5" font-weight="700" fill="#334155" letter-spacing="0.8">OPERATIONAL METADATA</text>
+      <text x="484" y="1471.0" text-anchor="end" class="sans" font-size="9.5" fill="#64748B">Freshness &amp; ETL audit log</text>
+    </g>
+
+    <g filter="url(#zoneShadow)">
+      <rect x="574" y="258" width="418" height="2062.0" rx="14" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.5"/>
+      <path d="M 574 272 Q 574 258 588 258 L 978 258 Q 992 258 992 272 L 992 288 L 574 288 Z" fill="#EDE9FE"/>
+      <circle cx="590" cy="273" r="4.5" fill="#7C3AED"/>
+      <text x="602" y="277" class="sans" font-size="11.5" font-weight="700" fill="#6D28D9" letter-spacing="0.8">SPRINT METRICS &amp; ADHERENCE</text>
+      <text x="978" y="276.5" text-anchor="end" class="sans" font-size="9.5" fill="#64748B">Delivery, stability, capacity</text>
+    </g>
+
+    <g filter="url(#zoneShadow)">
+      <rect x="1568" y="258" width="418" height="1702.0" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+      <path d="M 1568 272 Q 1568 258 1582 258 L 1972 258 Q 1986 258 1986 272 L 1986 288 L 1568 288 Z" fill="#D1FAE5"/>
+      <circle cx="1584" cy="273" r="4.5" fill="#059669"/>
+      <text x="1596" y="277" class="sans" font-size="11.5" font-weight="700" fill="#047857" letter-spacing="0.8">GITHUB PRS &amp; COMMITS</text>
+      <text x="1972" y="276.5" text-anchor="end" class="sans" font-size="9.5" fill="#64748B">PRs, reviewers &amp; commits</text>
+    </g>
+
+    <g filter="url(#zoneShadow)">
+      <rect x="1068" y="258" width="418" height="1389.0" rx="14" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.5"/>
+      <path d="M 1068 272 Q 1068 258 1082 258 L 1472 258 Q 1486 258 1486 272 L 1486 288 L 1068 288 Z" fill="#E0E7FF"/>
+      <circle cx="1084" cy="273" r="4.5" fill="#4F46E5"/>
+      <text x="1096" y="277" class="sans" font-size="11.5" font-weight="700" fill="#4338CA" letter-spacing="0.8">CONFIG &amp; REFERENCE</text>
+      <text x="1472" y="276.5" text-anchor="end" class="sans" font-size="9.5" fill="#64748B">Core hubs, roles &amp; app settings</text>
+    </g>
+
+    <g filter="url(#zoneShadow)">
+      <rect x="1068" y="1689.0" width="418" height="614.0" rx="14" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.5"/>
+      <path d="M 1068 1703.0 Q 1068 1689.0 1082 1689.0 L 1472 1689.0 Q 1486 1689.0 1486 1703.0 L 1486 1719.0 L 1068 1719.0 Z" fill="#E0F2FE"/>
+      <circle cx="1084" cy="1704.0" r="4.5" fill="#0284C7"/>
+      <text x="1096" y="1708.0" class="sans" font-size="11.5" font-weight="700" fill="#0369A1" letter-spacing="0.8">SNAPSHOTS</text>
+      <text x="1472" y="1707.5" text-anchor="end" class="sans" font-size="9.5" fill="#64748B">Backlog &amp; delivery health</text>
+    </g>
+
+    <g filter="url(#zoneShadow)">
+      <rect x="2080" y="258" width="418" height="1369.0" rx="14" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.5"/>
+      <path d="M 2080 272 Q 2080 258 2094 258 L 2484 258 Q 2498 258 2498 272 L 2498 288 L 2080 288 Z" fill="#FEF3C7"/>
+      <circle cx="2096" cy="273" r="4.5" fill="#D97706"/>
+      <text x="2108" y="277" class="sans" font-size="11.5" font-weight="700" fill="#B45309" letter-spacing="0.8">COPILOT USAGE &amp; COST</text>
+      <text x="2484" y="276.5" text-anchor="end" class="sans" font-size="9.5" fill="#64748B">Models, tokens &amp; billing</text>
+    </g>
+  </g>
+
+  <!-- Table Cards -->
+  <g id="tables">
+
+    <g id="tbl_work_item" filter="url(#cardShadow)">
+      <rect x="96" y="296" width="386" height="385.0" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>
+      <path d="M 96 304 Q 96 296 104 296 L 474 296 Q 482 296 482 304 L 482 327 L 96 327 Z" fill="#1D4ED8"/>
+      <text x="108" y="316" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">work_item</text>
+      <rect x="399.0" y="302.5" width="74.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="436.0" y="315" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">1,670 rows</text>
+      <line x1="97" y1="346.5" x2="481" y2="346.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="104" y="329.8" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="115" y="339.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="132" y="340.4" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">id</text>
+      <text x="472" y="340.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="97" y="346.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="97" y1="366.0" x2="481" y2="366.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="104" y="349.3" width="22" height="13.5" rx="2.5" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.75"/>
+      <text x="115" y="359.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#1E40AF">FK</text>
+      <text x="132" y="359.9" class="mono" font-size="10.8" font-weight="600" fill="#0F172A">team_key</text>
+      <text x="472" y="359.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="97" y1="385.5" x2="481" y2="385.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="104" y="368.8" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="115" y="378.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="132" y="379.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">parent_id</text>
+      <text x="472" y="379.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="97" y="385.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="97" y1="405.0" x2="481" y2="405.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="104" y="388.3" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="115" y="398.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="132" y="398.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">current_sprint</text>
+      <circle cx="467" cy="395.2" r="6.8" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+      <text x="467" y="398.4" text-anchor="middle" class="mono" font-size="8.3" font-weight="700" fill="#92400E">S</text>
+      <text x="455" y="398.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="97" y1="424.5" x2="481" y2="424.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="418.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">original_sprint</text>
+      <text x="472" y="418.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="97" y="424.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="97" y1="444.0" x2="481" y2="444.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="437.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">issue_type</text>
+      <text x="472" y="437.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="97" y1="463.5" x2="481" y2="463.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="457.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">assignee</text>
+      <text x="472" y="457.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="97" y="463.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="97" y1="483.0" x2="481" y2="483.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="476.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">title</text>
+      <text x="472" y="476.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="97" y1="502.5" x2="481" y2="502.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="496.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">sp</text>
+      <text x="472" y="496.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <rect x="97" y="502.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="97" y1="522.0" x2="481" y2="522.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="515.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">status</text>
+      <text x="472" y="515.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="97" y1="541.5" x2="481" y2="541.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="535.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">status_group</text>
+      <text x="472" y="535.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="97" y="541.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="97" y1="561.0" x2="481" y2="561.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="554.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">created_date</text>
+      <text x="472" y="554.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="97" y1="580.5" x2="481" y2="580.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="574.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">completed_date</text>
+      <text x="472" y="574.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="97" y="580.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="97" y1="600.0" x2="481" y2="600.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="593.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">target_date</text>
+      <text x="472" y="593.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="97" y1="619.5" x2="481" y2="619.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="613.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">release</text>
+      <text x="472" y="613.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="97" y="619.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="97" y1="639.0" x2="481" y2="639.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="632.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">parent_missing_flag</text>
+      <text x="472" y="632.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <rect x="97" y="639.0" width="384" height="18" fill="#F8FAFC"/>
+      <line x1="97" y1="657.0" x2="481" y2="657.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="108" y="652.0" class="sans" font-size="9.8" font-style="italic" fill="#64748B">+ 9 more domain cols (+ 3 lineage cols)</text>
+      <path d="M 97 657.0 L 481 657.0 L 481 674.0 Q 481 680.0 475 680.0 L 103 680.0 Q 97 680.0 97 674.0 Z" fill="#F1F5F9"/>
+      <text x="106" y="671.0" class="sans" font-size="9.4" font-weight="500" fill="#475569">HUB · 725 NULL sp · 207 missing parent · 16 unmapped sprint</text>
+    </g>
+
+    <g id="tbl_work_item_dependency" filter="url(#cardShadow)">
+      <rect x="96" y="709.0" width="386" height="152.5" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 96 717.0 Q 96 709.0 104 709.0 L 474 709.0 Q 482 709.0 482 717.0 L 482 740.0 L 96 740.0 Z" fill="#1D4ED8"/>
+      <text x="108" y="729.0" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">work_item_dependency</text>
+      <rect x="417.0" y="715.5" width="56.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="445.0" y="728.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">40 rows</text>
+      <line x1="97" y1="759.5" x2="481" y2="759.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="104" y="742.8" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="115" y="752.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="132" y="753.4" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">id</text>
+      <text x="472" y="753.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="97" y="759.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="97" y1="779.0" x2="481" y2="779.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="104" y="762.3" width="22" height="13.5" rx="2.5" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.75"/>
+      <text x="115" y="772.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#1E40AF">FK</text>
+      <text x="132" y="772.9" class="mono" font-size="10.8" font-weight="600" fill="#0F172A">work_item_id</text>
+      <text x="472" y="772.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <line x1="97" y1="798.5" x2="481" y2="798.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="104" y="781.8" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="115" y="791.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="132" y="792.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">related_work_item_id</text>
+      <text x="472" y="792.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <rect x="97" y="798.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="97" y1="818.0" x2="481" y2="818.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="811.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">relation_type</text>
+      <text x="472" y="811.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT NN</text>
+      <line x1="97" y1="837.5" x2="481" y2="837.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="831.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">related_missing_flag</text>
+      <text x="472" y="831.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <path d="M 97 837.5 L 481 837.5 L 481 854.5 Q 481 860.5 475 860.5 L 103 860.5 Q 97 860.5 97 854.5 Z" fill="#F1F5F9"/>
+      <text x="106" y="851.5" class="sans" font-size="9.4" font-weight="500" fill="#475569">Predecessor / successor links (40/40 matched) · +3 lineage</text>
+    </g>
+
+    <g id="tbl_flow" filter="url(#cardShadow)">
+      <rect x="96" y="889.5" width="386" height="268.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 96 897.5 Q 96 889.5 104 889.5 L 474 889.5 Q 482 889.5 482 897.5 L 482 920.5 L 96 920.5 Z" fill="#1D4ED8"/>
+      <text x="108" y="909.5" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">flow</text>
+      <rect x="399.0" y="896.0" width="74.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="436.0" y="908.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">1,070 rows</text>
+      <line x1="97" y1="940.0" x2="481" y2="940.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="104" y="923.3" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="115" y="933.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="132" y="933.9" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">id</text>
+      <text x="472" y="933.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="97" y="940.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="97" y1="959.5" x2="481" y2="959.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="104" y="942.8" width="22" height="13.5" rx="2.5" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.75"/>
+      <text x="115" y="952.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#1E40AF">FK</text>
+      <text x="132" y="953.4" class="mono" font-size="10.8" font-weight="600" fill="#0F172A">work_item_id</text>
+      <text x="472" y="953.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <line x1="97" y1="979.0" x2="481" y2="979.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="104" y="962.3" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="115" y="972.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="132" y="972.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">team_key</text>
+      <text x="472" y="972.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="97" y="979.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="97" y1="998.5" x2="481" y2="998.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="992.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">source_team</text>
+      <text x="472" y="992.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="97" y1="1018.0" x2="481" y2="1018.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="104" y="1001.3" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="115" y="1011.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="132" y="1011.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">sprint_name</text>
+      <circle cx="467" cy="1008.2" r="6.8" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+      <text x="467" y="1011.4" text-anchor="middle" class="mono" font-size="8.3" font-weight="700" fill="#92400E">S</text>
+      <text x="455" y="1011.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="97" y="1018.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="97" y1="1037.5" x2="481" y2="1037.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="1031.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">issue_type</text>
+      <text x="472" y="1031.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="97" y1="1057.0" x2="481" y2="1057.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="1050.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">current_state</text>
+      <text x="472" y="1050.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="97" y="1057.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="97" y1="1076.5" x2="481" y2="1076.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="1070.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">active_hrs</text>
+      <text x="472" y="1070.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <line x1="97" y1="1096.0" x2="481" y2="1096.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="1089.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">testing_hrs</text>
+      <text x="472" y="1089.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <rect x="97" y="1096.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="97" y1="1115.5" x2="481" y2="1115.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="1109.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">total_cycle_time_hrs</text>
+      <text x="472" y="1109.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <rect x="97" y="1115.5" width="384" height="18" fill="#F8FAFC"/>
+      <line x1="97" y1="1133.5" x2="481" y2="1133.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="108" y="1128.5" class="sans" font-size="9.8" font-style="italic" fill="#64748B">+ 8 more domain cols (+ 3 lineage cols)</text>
+      <path d="M 97 1133.5 L 481 1133.5 L 481 1150.5 Q 481 1156.5 475 1156.5 L 103 1156.5 Q 97 1156.5 97 1150.5 Z" fill="#F1F5F9"/>
+      <text x="106" y="1147.5" class="sans" font-size="9.4" font-weight="500" fill="#475569">Key on id (work_item_id not unique; 232 team diffs)</text>
+    </g>
+
+    <g id="tbl_flow_state_interval" filter="url(#cardShadow)">
+      <rect x="96" y="1185.5" width="386" height="211.0" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5,3.5"/>
+      <path d="M 96 1193.5 Q 96 1185.5 104 1185.5 L 474 1185.5 Q 482 1185.5 482 1193.5 L 482 1216.5 L 96 1216.5 Z" fill="#64748B"/>
+      <text x="108" y="1205.5" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">flow_state_interval</text>
+      <rect x="417.0" y="1192.0" width="56.0" height="18" rx="9" fill="#E2E8F0"/>
+      <text x="445.0" y="1204.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#475569">0 rows</text>
+      <line x1="97" y1="1236.0" x2="481" y2="1236.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="104" y="1219.3" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="115" y="1229.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="132" y="1229.9" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">id</text>
+      <text x="472" y="1229.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="97" y="1236.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="97" y1="1255.5" x2="481" y2="1255.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="104" y="1238.8" width="22" height="13.5" rx="2.5" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.75"/>
+      <text x="115" y="1248.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#1E40AF">FK</text>
+      <text x="132" y="1249.4" class="mono" font-size="10.8" font-weight="600" fill="#0F172A">flow_id</text>
+      <text x="472" y="1249.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <line x1="97" y1="1275.0" x2="481" y2="1275.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="104" y="1258.3" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="115" y="1268.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="132" y="1268.9" class="mono" font-size="10.8" font-weight="400" fill="#64748B">work_item_id</text>
+      <text x="472" y="1268.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="97" y="1275.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="97" y1="1294.5" x2="481" y2="1294.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="104" y="1277.8" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="115" y="1287.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="132" y="1288.4" class="mono" font-size="10.8" font-weight="400" fill="#64748B">sprint_name</text>
+      <circle cx="467" cy="1284.8" r="6.8" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+      <text x="467" y="1287.8" text-anchor="middle" class="mono" font-size="8.3" font-weight="700" fill="#92400E">S</text>
+      <text x="455" y="1288.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="97" y1="1314.0" x2="481" y2="1314.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="1307.9" class="mono" font-size="10.8" font-weight="400" fill="#64748B">state</text>
+      <text x="472" y="1307.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="97" y="1314.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="97" y1="1333.5" x2="481" y2="1333.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="1327.4" class="mono" font-size="10.8" font-weight="400" fill="#64748B">entered_at</text>
+      <text x="472" y="1327.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="97" y1="1353.0" x2="481" y2="1353.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="1346.9" class="mono" font-size="10.8" font-weight="400" fill="#64748B">exited_at</text>
+      <text x="472" y="1346.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="97" y="1353.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="97" y1="1372.5" x2="481" y2="1372.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="1366.4" class="mono" font-size="10.8" font-weight="400" fill="#64748B">duration_hrs</text>
+      <text x="472" y="1366.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <path d="M 97 1372.5 L 481 1372.5 L 481 1389.5 Q 481 1395.5 475 1395.5 L 103 1395.5 Q 97 1395.5 97 1389.5 Z" fill="#F1F5F9"/>
+      <text x="106" y="1386.5" class="sans" font-size="9.4" font-weight="500" fill="#475569">Empty placeholder (not queried by views) · +3 lineage</text>
+    </g>
+
+    <g id="tbl_source_freshness" filter="url(#cardShadow)">
+      <rect x="96" y="1490.5" width="386" height="191.5" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 96 1498.5 Q 96 1490.5 104 1490.5 L 474 1490.5 Q 482 1490.5 482 1498.5 L 482 1521.5 L 96 1521.5 Z" fill="#334155"/>
+      <text x="108" y="1510.5" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">source_freshness</text>
+      <rect x="417.0" y="1497.0" width="56.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="445.0" y="1509.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">9 rows</text>
+      <line x1="97" y1="1541.0" x2="481" y2="1541.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="104" y="1524.3" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="115" y="1534.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="132" y="1534.9" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">dataset</text>
+      <text x="472" y="1534.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="97" y="1541.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="97" y1="1560.5" x2="481" y2="1560.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="1554.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">grain</text>
+      <text x="472" y="1554.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT NN</text>
+      <line x1="97" y1="1580.0" x2="481" y2="1580.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="1573.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">earliest_date</text>
+      <text x="472" y="1573.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="97" y="1580.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="97" y1="1599.5" x2="481" y2="1599.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="1593.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">latest_date</text>
+      <text x="472" y="1593.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="97" y1="1619.0" x2="481" y2="1619.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="1612.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">row_count</text>
+      <text x="472" y="1612.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <rect x="97" y="1619.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="97" y1="1638.5" x2="481" y2="1638.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="1632.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">is_future_planned</text>
+      <text x="472" y="1632.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <line x1="97" y1="1658.0" x2="481" y2="1658.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="1651.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">notes</text>
+      <text x="472" y="1651.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <path d="M 97 1658.0 L 481 1658.0 L 481 1675.0 Q 481 1681.0 475 1681.0 L 103 1681.0 Q 97 1681.0 97 1675.0 Z" fill="#F1F5F9"/>
+      <text x="106" y="1672.0" class="sans" font-size="9.4" font-weight="500" fill="#475569">Drives v_source_freshness (has source_file)</text>
+    </g>
+
+    <g id="tbl_load_issue" filter="url(#cardShadow)">
+      <rect x="96" y="1704.0" width="386" height="152.5" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 96 1712.0 Q 96 1704.0 104 1704.0 L 474 1704.0 Q 482 1704.0 482 1712.0 L 482 1735.0 L 96 1735.0 Z" fill="#334155"/>
+      <text x="108" y="1724.0" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">load_issue</text>
+      <rect x="417.0" y="1710.5" width="56.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="445.0" y="1723.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">51 rows</text>
+      <line x1="97" y1="1754.5" x2="481" y2="1754.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="104" y="1737.8" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="115" y="1747.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="132" y="1748.4" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">id</text>
+      <text x="472" y="1748.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="97" y="1754.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="97" y1="1774.0" x2="481" y2="1774.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="1767.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">severity</text>
+      <text x="472" y="1767.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT NN</text>
+      <line x1="97" y1="1793.5" x2="481" y2="1793.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="1787.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">rule</text>
+      <text x="472" y="1787.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT NN</text>
+      <rect x="97" y="1793.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="97" y1="1813.0" x2="481" y2="1813.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="1806.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">entity_id</text>
+      <text x="472" y="1806.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="97" y1="1832.5" x2="481" y2="1832.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="132" y="1826.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">message</text>
+      <text x="472" y="1826.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT NN</text>
+      <path d="M 97 1832.5 L 481 1832.5 L 481 1849.5 Q 481 1855.5 475 1855.5 L 103 1855.5 Q 97 1855.5 97 1849.5 Z" fill="#F1F5F9"/>
+      <text x="106" y="1846.5" class="sans" font-size="9.4" font-weight="500" fill="#475569">22 warnings · 29 info (ETL audit log) · +3 lineage</text>
+    </g>
+
+    <g id="tbl_stability_event" filter="url(#cardShadow)">
+      <rect x="590" y="296" width="386" height="268.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 590 304 Q 590 296 598 296 L 968 296 Q 976 296 976 304 L 976 327 L 590 327 Z" fill="#6D28D9"/>
+      <text x="602" y="316" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">stability_event</text>
+      <rect x="905.0" y="302.5" width="62.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="936.0" y="315" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">233 rows</text>
+      <line x1="591" y1="346.5" x2="975" y2="346.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="598" y="329.8" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="609" y="339.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="626" y="340.4" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">id</text>
+      <text x="966" y="340.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="591" y="346.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="366.0" x2="975" y2="366.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="598" y="349.3" width="22" height="13.5" rx="2.5" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.75"/>
+      <text x="609" y="359.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#1E40AF">FK</text>
+      <text x="626" y="359.9" class="mono" font-size="10.8" font-weight="600" fill="#0F172A">team_key</text>
+      <text x="966" y="359.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="591" y1="385.5" x2="975" y2="385.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="598" y="368.8" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="609" y="378.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="626" y="379.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">item_id</text>
+      <text x="966" y="379.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="591" y="385.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="405.0" x2="975" y2="405.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="598" y="388.3" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="609" y="398.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="626" y="398.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">sprint_name</text>
+      <circle cx="961" cy="395.2" r="6.8" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+      <text x="961" y="398.4" text-anchor="middle" class="mono" font-size="8.3" font-weight="700" fill="#92400E">S</text>
+      <text x="949" y="398.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="591" y1="424.5" x2="975" y2="424.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="418.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">day_index</text>
+      <text x="966" y="418.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="591" y="424.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="444.0" x2="975" y2="444.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="437.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">event_date</text>
+      <text x="966" y="437.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="591" y1="463.5" x2="975" y2="463.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="457.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">event_type</text>
+      <text x="966" y="457.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="591" y="463.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="483.0" x2="975" y2="483.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="476.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">old_sp</text>
+      <text x="966" y="476.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <line x1="591" y1="502.5" x2="975" y2="502.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="496.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">new_sp</text>
+      <text x="966" y="496.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <rect x="591" y="502.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="522.0" x2="975" y2="522.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="515.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">abs_delta_sp</text>
+      <text x="966" y="515.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <rect x="591" y="522.0" width="384" height="18" fill="#F8FAFC"/>
+      <line x1="591" y1="540.0" x2="975" y2="540.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="602" y="535.0" class="sans" font-size="9.8" font-style="italic" fill="#64748B">+ 7 more domain cols (+ 3 lineage cols)</text>
+      <path d="M 591 540.0 L 975 540.0 L 975 557.0 Q 975 563.0 969 563.0 L 597 563.0 Q 591 563.0 591 557.0 Z" fill="#F1F5F9"/>
+      <text x="600" y="554.0" class="sans" font-size="9.4" font-weight="500" fill="#475569">3 item_ids missing from work_item</text>
+    </g>
+
+    <g id="tbl_committed_points" filter="url(#cardShadow)">
+      <rect x="590" y="588.0" width="386" height="248.5" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 590 596.0 Q 590 588.0 598 588.0 L 968 588.0 Q 976 588.0 976 596.0 L 976 619.0 L 590 619.0 Z" fill="#6D28D9"/>
+      <text x="602" y="608.0" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">committed_points</text>
+      <rect x="905.0" y="594.5" width="62.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="936.0" y="607.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">101 rows</text>
+      <line x1="591" y1="638.5" x2="975" y2="638.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="598" y="621.8" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="609" y="631.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="626" y="632.4" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">id</text>
+      <text x="966" y="632.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="591" y="638.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="658.0" x2="975" y2="658.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="598" y="641.3" width="22" height="13.5" rx="2.5" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.75"/>
+      <text x="609" y="651.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#1E40AF">FK</text>
+      <text x="626" y="651.9" class="mono" font-size="10.8" font-weight="600" fill="#0F172A">team_key</text>
+      <text x="966" y="651.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="591" y1="677.5" x2="975" y2="677.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="598" y="660.8" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="609" y="670.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="626" y="671.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">sprint_name</text>
+      <circle cx="961" cy="667.8" r="6.8" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+      <text x="961" y="670.9" text-anchor="middle" class="mono" font-size="8.3" font-weight="700" fill="#92400E">S</text>
+      <text x="949" y="671.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="591" y="677.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="697.0" x2="975" y2="697.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="690.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">committed_points</text>
+      <text x="966" y="690.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <line x1="591" y1="716.5" x2="975" y2="716.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="710.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">completed_points</text>
+      <text x="966" y="710.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <rect x="591" y="716.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="736.0" x2="975" y2="736.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="729.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">capacity_points</text>
+      <text x="966" y="729.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <line x1="591" y1="755.5" x2="975" y2="755.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="749.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">work_item_done_sp</text>
+      <text x="966" y="749.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <rect x="591" y="755.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="775.0" x2="975" y2="775.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="768.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">has_data</text>
+      <text x="966" y="768.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <line x1="591" y1="794.5" x2="975" y2="794.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="788.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">disagrees_with_work_items_flag</text>
+      <text x="966" y="788.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <rect x="591" y="794.5" width="384" height="18" fill="#F8FAFC"/>
+      <line x1="591" y1="812.5" x2="975" y2="812.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="602" y="807.5" class="sans" font-size="9.8" font-style="italic" fill="#64748B">+ 3 more domain cols (+ 3 lineage cols)</text>
+      <path d="M 591 812.5 L 975 812.5 L 975 829.5 Q 975 835.5 969 835.5 L 597 835.5 Q 591 835.5 591 829.5 Z" fill="#F1F5F9"/>
+      <text x="600" y="826.5" class="sans" font-size="9.4" font-weight="500" fill="#475569">34 has_data=0 · 6 disagree with work_item</text>
+    </g>
+
+    <g id="tbl_sprint_stability" filter="url(#cardShadow)">
+      <rect x="590" y="860.5" width="386" height="248.5" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 590 868.5 Q 590 860.5 598 860.5 L 968 860.5 Q 976 860.5 976 868.5 L 976 891.5 L 590 891.5 Z" fill="#6D28D9"/>
+      <text x="602" y="880.5" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">sprint_stability</text>
+      <rect x="905.0" y="867.0" width="62.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="936.0" y="879.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">101 rows</text>
+      <line x1="591" y1="911.0" x2="975" y2="911.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="598" y="894.3" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="609" y="904.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="626" y="904.9" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">id</text>
+      <text x="966" y="904.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="591" y="911.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="930.5" x2="975" y2="930.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="598" y="913.8" width="22" height="13.5" rx="2.5" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.75"/>
+      <text x="609" y="923.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#1E40AF">FK</text>
+      <text x="626" y="924.4" class="mono" font-size="10.8" font-weight="600" fill="#0F172A">team_key</text>
+      <text x="966" y="924.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="591" y1="950.0" x2="975" y2="950.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="598" y="933.3" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="609" y="943.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="626" y="943.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">sprint_name</text>
+      <circle cx="961" cy="940.2" r="6.8" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+      <text x="961" y="943.4" text-anchor="middle" class="mono" font-size="8.3" font-weight="700" fill="#92400E">S</text>
+      <text x="949" y="943.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="591" y="950.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="969.5" x2="975" y2="969.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="963.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">day1_committed_sp</text>
+      <text x="966" y="963.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <line x1="591" y1="989.0" x2="975" y2="989.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="982.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">abs_delta_sp</text>
+      <text x="966" y="982.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <rect x="591" y="989.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="1008.5" x2="975" y2="1008.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="1002.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">stability_pct</text>
+      <text x="966" y="1002.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <line x1="591" y1="1028.0" x2="975" y2="1028.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="1021.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">events_abs_delta_sp</text>
+      <text x="966" y="1021.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <rect x="591" y="1028.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="1047.5" x2="975" y2="1047.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="1041.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">has_data</text>
+      <text x="966" y="1041.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <line x1="591" y1="1067.0" x2="975" y2="1067.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="1060.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">disagrees_with_events_flag</text>
+      <text x="966" y="1060.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <rect x="591" y="1067.0" width="384" height="18" fill="#F8FAFC"/>
+      <line x1="591" y1="1085.0" x2="975" y2="1085.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="602" y="1080.0" class="sans" font-size="9.8" font-style="italic" fill="#64748B">+ 3 more domain cols (+ 3 lineage cols)</text>
+      <path d="M 591 1085.0 L 975 1085.0 L 975 1102.0 Q 975 1108.0 969 1108.0 L 597 1108.0 Q 591 1108.0 591 1102.0 Z" fill="#F1F5F9"/>
+      <text x="600" y="1099.0" class="sans" font-size="9.4" font-weight="500" fill="#475569">41 has_data=0 · 13 disagree with events</text>
+    </g>
+
+    <g id="tbl_burndown" filter="url(#cardShadow)">
+      <rect x="590" y="1133.0" width="386" height="190.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 590 1141.0 Q 590 1133.0 598 1133.0 L 968 1133.0 Q 976 1133.0 976 1141.0 L 976 1164.0 L 590 1164.0 Z" fill="#6D28D9"/>
+      <text x="602" y="1153.0" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">burndown</text>
+      <rect x="905.0" y="1139.5" width="62.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="936.0" y="1152.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">572 rows</text>
+      <line x1="591" y1="1183.5" x2="975" y2="1183.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="598" y="1166.8" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="609" y="1176.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="626" y="1177.4" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">id</text>
+      <text x="966" y="1177.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="591" y="1183.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="1203.0" x2="975" y2="1203.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="598" y="1186.3" width="22" height="13.5" rx="2.5" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.75"/>
+      <text x="609" y="1196.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#1E40AF">FK</text>
+      <text x="626" y="1196.9" class="mono" font-size="10.8" font-weight="600" fill="#0F172A">team_key</text>
+      <text x="966" y="1196.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="591" y1="1222.5" x2="975" y2="1222.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="598" y="1205.8" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="609" y="1215.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="626" y="1216.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">sprint_name</text>
+      <circle cx="961" cy="1212.8" r="6.8" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+      <text x="961" y="1215.8" text-anchor="middle" class="mono" font-size="8.3" font-weight="700" fill="#92400E">S</text>
+      <text x="949" y="1216.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="591" y="1222.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="1242.0" x2="975" y2="1242.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="1235.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">day_date</text>
+      <text x="966" y="1235.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="591" y1="1261.5" x2="975" y2="1261.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="1255.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">sp_remaining</text>
+      <text x="966" y="1255.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <rect x="591" y="1261.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="1281.0" x2="975" y2="1281.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="1274.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">hours_remaining</text>
+      <text x="966" y="1274.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <rect x="591" y="1281.0" width="384" height="18" fill="#F8FAFC"/>
+      <line x1="591" y1="1299.0" x2="975" y2="1299.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="602" y="1294.0" class="sans" font-size="9.8" font-style="italic" fill="#64748B">+ 3 more domain cols (+ 3 lineage cols)</text>
+      <path d="M 591 1299.0 L 975 1299.0 L 975 1316.0 Q 975 1322.0 969 1322.0 L 597 1322.0 Q 591 1322.0 591 1316.0 Z" fill="#F1F5F9"/>
+      <text x="600" y="1313.0" class="sans" font-size="9.4" font-weight="500" fill="#475569">hours_remaining 0/NULL on 513/572 rows</text>
+    </g>
+
+    <g id="tbl_capacity" filter="url(#cardShadow)">
+      <rect x="590" y="1347.0" width="386" height="229.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 590 1355.0 Q 590 1347.0 598 1347.0 L 968 1347.0 Q 976 1347.0 976 1355.0 L 976 1378.0 L 590 1378.0 Z" fill="#6D28D9"/>
+      <text x="602" y="1367.0" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">capacity</text>
+      <rect x="905.0" y="1353.5" width="62.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="936.0" y="1366.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">408 rows</text>
+      <line x1="591" y1="1397.5" x2="975" y2="1397.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="598" y="1380.8" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="609" y="1390.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="626" y="1391.4" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">id</text>
+      <text x="966" y="1391.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="591" y="1397.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="1417.0" x2="975" y2="1417.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="598" y="1400.3" width="22" height="13.5" rx="2.5" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.75"/>
+      <text x="609" y="1410.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#1E40AF">FK</text>
+      <text x="626" y="1410.9" class="mono" font-size="10.8" font-weight="600" fill="#0F172A">team_key</text>
+      <text x="966" y="1410.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="591" y1="1436.5" x2="975" y2="1436.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="598" y="1419.8" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="609" y="1429.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="626" y="1430.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">sprint_name</text>
+      <circle cx="961" cy="1426.8" r="6.8" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+      <text x="961" y="1429.8" text-anchor="middle" class="mono" font-size="8.3" font-weight="700" fill="#92400E">S</text>
+      <text x="949" y="1430.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="591" y="1436.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="1456.0" x2="975" y2="1456.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="1449.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">person_name</text>
+      <text x="966" y="1449.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="591" y1="1475.5" x2="975" y2="1475.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="1469.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">activity</text>
+      <text x="966" y="1469.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="591" y="1475.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="1495.0" x2="975" y2="1495.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="1488.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">capacity_per_day</text>
+      <text x="966" y="1488.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <line x1="591" y1="1514.5" x2="975" y2="1514.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="1508.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">daily_total_for_person</text>
+      <text x="966" y="1508.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <rect x="591" y="1514.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="1534.0" x2="975" y2="1534.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="1527.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">exceeds_8h_flag</text>
+      <text x="966" y="1527.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <rect x="591" y="1534.0" width="384" height="18" fill="#F8FAFC"/>
+      <line x1="591" y1="1552.0" x2="975" y2="1552.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="602" y="1547.0" class="sans" font-size="9.8" font-style="italic" fill="#64748B">+ 3 more domain cols (+ 3 lineage cols)</text>
+      <path d="M 591 1552.0 L 975 1552.0 L 975 1569.0 Q 975 1575.0 969 1575.0 L 597 1575.0 Q 591 1575.0 591 1569.0 Z" fill="#F1F5F9"/>
+      <text x="600" y="1566.0" class="sans" font-size="9.4" font-weight="500" fill="#475569">Populated Sprints 22–24 (Excel)</text>
+    </g>
+
+    <g id="tbl_day_off" filter="url(#cardShadow)">
+      <rect x="590" y="1600.0" width="386" height="209.5" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 590 1608.0 Q 590 1600.0 598 1600.0 L 968 1600.0 Q 976 1600.0 976 1608.0 L 976 1631.0 L 590 1631.0 Z" fill="#6D28D9"/>
+      <text x="602" y="1620.0" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">day_off</text>
+      <rect x="911.0" y="1606.5" width="56.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="939.0" y="1619.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">80 rows</text>
+      <line x1="591" y1="1650.5" x2="975" y2="1650.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="598" y="1633.8" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="609" y="1643.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="626" y="1644.4" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">id</text>
+      <text x="966" y="1644.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="591" y="1650.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="1670.0" x2="975" y2="1670.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="598" y="1653.3" width="22" height="13.5" rx="2.5" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.75"/>
+      <text x="609" y="1663.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#1E40AF">FK</text>
+      <text x="626" y="1663.9" class="mono" font-size="10.8" font-weight="600" fill="#0F172A">team_key</text>
+      <text x="966" y="1663.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="591" y1="1689.5" x2="975" y2="1689.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="598" y="1672.8" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="609" y="1682.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="626" y="1683.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">sprint_name</text>
+      <circle cx="961" cy="1679.8" r="6.8" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+      <text x="961" y="1682.8" text-anchor="middle" class="mono" font-size="8.3" font-weight="700" fill="#92400E">S</text>
+      <text x="949" y="1683.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="591" y="1689.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="1709.0" x2="975" y2="1709.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="1702.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">person_name</text>
+      <text x="966" y="1702.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="591" y1="1728.5" x2="975" y2="1728.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="1722.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">scope</text>
+      <text x="966" y="1722.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT NN</text>
+      <rect x="591" y="1728.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="1748.0" x2="975" y2="1748.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="1741.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">start_date</text>
+      <text x="966" y="1741.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="591" y1="1767.5" x2="975" y2="1767.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="1761.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">end_date</text>
+      <text x="966" y="1761.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="591" y="1767.5" width="384" height="18" fill="#F8FAFC"/>
+      <line x1="591" y1="1785.5" x2="975" y2="1785.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="602" y="1780.5" class="sans" font-size="9.8" font-style="italic" fill="#64748B">+ 2 more domain cols (+ 3 lineage cols)</text>
+      <path d="M 591 1785.5 L 975 1785.5 L 975 1802.5 Q 975 1808.5 969 1808.5 L 597 1808.5 Q 591 1808.5 591 1802.5 Z" fill="#F1F5F9"/>
+      <text x="600" y="1799.5" class="sans" font-size="9.4" font-weight="500" fill="#475569">scope: team (person_name NULL) | person</text>
+    </g>
+
+    <g id="tbl_process_adherence" filter="url(#cardShadow)">
+      <rect x="590" y="1833.5" width="386" height="209.5" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 590 1841.5 Q 590 1833.5 598 1833.5 L 968 1833.5 Q 976 1833.5 976 1841.5 L 976 1864.5 L 590 1864.5 Z" fill="#6D28D9"/>
+      <text x="602" y="1853.5" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">process_adherence</text>
+      <rect x="905.0" y="1840.0" width="62.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="936.0" y="1852.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">970 rows</text>
+      <line x1="591" y1="1884.0" x2="975" y2="1884.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="598" y="1867.3" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="609" y="1877.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="626" y="1877.9" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">id</text>
+      <text x="966" y="1877.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="591" y="1884.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="1903.5" x2="975" y2="1903.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="598" y="1886.8" width="22" height="13.5" rx="2.5" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.75"/>
+      <text x="609" y="1896.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#1E40AF">FK</text>
+      <text x="626" y="1897.4" class="mono" font-size="10.8" font-weight="600" fill="#0F172A">team_key</text>
+      <text x="966" y="1897.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="591" y1="1923.0" x2="975" y2="1923.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="598" y="1906.3" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="609" y="1916.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="626" y="1916.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">sprint_name</text>
+      <circle cx="961" cy="1913.2" r="6.8" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+      <text x="961" y="1916.3" text-anchor="middle" class="mono" font-size="8.3" font-weight="700" fill="#92400E">S</text>
+      <text x="949" y="1916.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="591" y="1923.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="1942.5" x2="975" y2="1942.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="1936.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">parameter</text>
+      <text x="966" y="1936.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="591" y1="1962.0" x2="975" y2="1962.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="1955.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">violation_count</text>
+      <text x="966" y="1955.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="591" y="1962.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="1981.5" x2="975" y2="1981.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="1975.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">total_applicable</text>
+      <text x="966" y="1975.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <line x1="591" y1="2001.0" x2="975" y2="2001.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="1994.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">violation_pct</text>
+      <text x="966" y="1994.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <rect x="591" y="2001.0" width="384" height="18" fill="#F8FAFC"/>
+      <line x1="591" y1="2019.0" x2="975" y2="2019.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="602" y="2014.0" class="sans" font-size="9.8" font-style="italic" fill="#64748B">+ 3 more domain cols (+ 3 lineage cols)</text>
+      <path d="M 591 2019.0 L 975 2019.0 L 975 2036.0 Q 975 2042.0 969 2042.0 L 597 2042.0 Q 591 2042.0 591 2036.0 Z" fill="#F1F5F9"/>
+      <text x="600" y="2033.0" class="sans" font-size="9.4" font-weight="500" fill="#475569">511 rows have NULL violation_pct (N/A)</text>
+    </g>
+
+    <g id="tbl_adherence_violation" filter="url(#cardShadow)">
+      <rect x="590" y="2077.0" width="386" height="229.0" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5,3.5"/>
+      <path d="M 590 2085.0 Q 590 2077.0 598 2077.0 L 968 2077.0 Q 976 2077.0 976 2085.0 L 976 2108.0 L 590 2108.0 Z" fill="#64748B"/>
+      <text x="602" y="2097.0" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">adherence_violation</text>
+      <rect x="911.0" y="2083.5" width="56.0" height="18" rx="9" fill="#E2E8F0"/>
+      <text x="939.0" y="2096.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#475569">0 rows</text>
+      <line x1="591" y1="2127.5" x2="975" y2="2127.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="598" y="2110.8" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="609" y="2120.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="626" y="2121.4" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">id</text>
+      <text x="966" y="2121.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="591" y="2127.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="2147.0" x2="975" y2="2147.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="598" y="2130.3" width="22" height="13.5" rx="2.5" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.75"/>
+      <text x="609" y="2140.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#1E40AF">FK</text>
+      <text x="626" y="2140.9" class="mono" font-size="10.8" font-weight="600" fill="#0F172A">adherence_id</text>
+      <text x="966" y="2140.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <line x1="591" y1="2166.5" x2="975" y2="2166.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="598" y="2149.8" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="609" y="2159.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="626" y="2160.4" class="mono" font-size="10.8" font-weight="400" fill="#64748B">team_key</text>
+      <text x="966" y="2160.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="591" y="2166.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="2186.0" x2="975" y2="2186.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="598" y="2169.3" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="609" y="2179.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="626" y="2179.9" class="mono" font-size="10.8" font-weight="400" fill="#64748B">sprint_name</text>
+      <circle cx="961" cy="2176.2" r="6.8" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+      <text x="961" y="2179.3" text-anchor="middle" class="mono" font-size="8.3" font-weight="700" fill="#92400E">S</text>
+      <text x="949" y="2179.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="591" y1="2205.5" x2="975" y2="2205.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="2199.4" class="mono" font-size="10.8" font-weight="400" fill="#64748B">parameter</text>
+      <text x="966" y="2199.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="591" y="2205.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="2225.0" x2="975" y2="2225.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="598" y="2208.3" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="609" y="2218.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="626" y="2218.9" class="mono" font-size="10.8" font-weight="400" fill="#64748B">work_item_id</text>
+      <text x="966" y="2218.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <line x1="591" y1="2244.5" x2="975" y2="2244.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="2238.4" class="mono" font-size="10.8" font-weight="400" fill="#64748B">item_title</text>
+      <text x="966" y="2238.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="591" y="2244.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="591" y1="2264.0" x2="975" y2="2264.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="626" y="2257.9" class="mono" font-size="10.8" font-weight="400" fill="#64748B">raw_json</text>
+      <text x="966" y="2257.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="591" y="2264.0" width="384" height="18" fill="#F8FAFC"/>
+      <line x1="591" y1="2282.0" x2="975" y2="2282.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="602" y="2277.0" class="sans" font-size="9.8" font-style="italic" fill="#64748B">+ 1 more domain cols (+ 3 lineage cols)</text>
+      <path d="M 591 2282.0 L 975 2282.0 L 975 2299.0 Q 975 2305.0 969 2305.0 L 597 2305.0 Q 591 2305.0 591 2299.0 Z" fill="#F1F5F9"/>
+      <text x="600" y="2296.0" class="sans" font-size="9.4" font-weight="500" fill="#475569">Empty placeholder (not queried by views)</text>
+    </g>
+
+    <g id="tbl_pull_request" filter="url(#cardShadow)">
+      <rect x="1584" y="296" width="386" height="443.5" rx="8" fill="#FFFFFF" stroke="#047857" stroke-width="2.2"/>
+      <path d="M 1584 304 Q 1584 296 1592 296 L 1962 296 Q 1970 296 1970 304 L 1970 327 L 1584 327 Z" fill="#047857"/>
+      <text x="1596" y="316" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">pull_request</text>
+      <rect x="1905.0" y="302.5" width="56.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="1933.0" y="315" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">99 rows</text>
+      <line x1="1585" y1="346.5" x2="1969" y2="346.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="1592" y="329.8" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="1603" y="339.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="1620" y="340.4" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">id</text>
+      <text x="1960" y="340.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="1585" y="346.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1585" y1="366.0" x2="1969" y2="366.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="1592" y="349.3" width="22" height="13.5" rx="2.5" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.75"/>
+      <text x="1603" y="359.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#1E40AF">FK</text>
+      <text x="1620" y="359.9" class="mono" font-size="10.8" font-weight="600" fill="#0F172A">team_key</text>
+      <text x="1960" y="359.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="1585" y1="385.5" x2="1969" y2="385.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="1592" y="368.8" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="1603" y="378.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="1620" y="379.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">repo</text>
+      <text x="1960" y="379.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="1585" y="385.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1585" y1="405.0" x2="1969" y2="405.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="398.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">pr_number</text>
+      <text x="1960" y="398.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <line x1="1585" y1="424.5" x2="1969" y2="424.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="418.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">title</text>
+      <text x="1960" y="418.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="1585" y="424.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1585" y1="444.0" x2="1969" y2="444.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="437.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">state</text>
+      <text x="1960" y="437.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="1585" y1="463.5" x2="1969" y2="463.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="457.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">is_merged</text>
+      <text x="1960" y="457.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <rect x="1585" y="463.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1585" y1="483.0" x2="1969" y2="483.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="476.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">created_at</text>
+      <text x="1960" y="476.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="1585" y1="502.5" x2="1969" y2="502.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="496.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">merged_at</text>
+      <text x="1960" y="496.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="1585" y="502.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1585" y1="522.0" x2="1969" y2="522.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="515.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">cycle_time_hrs</text>
+      <text x="1960" y="515.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <line x1="1585" y1="541.5" x2="1969" y2="541.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="535.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">review_time_hrs</text>
+      <text x="1960" y="535.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <rect x="1585" y="541.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1585" y1="561.0" x2="1969" y2="561.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="554.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">additions</text>
+      <text x="1960" y="554.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <line x1="1585" y1="580.5" x2="1969" y2="580.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="574.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">deletions</text>
+      <text x="1960" y="574.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="1585" y="580.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1585" y1="600.0" x2="1969" y2="600.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="593.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">changed_lines</text>
+      <text x="1960" y="593.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <line x1="1585" y1="619.5" x2="1969" y2="619.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="613.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">author</text>
+      <text x="1960" y="613.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="1585" y="619.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1585" y1="639.0" x2="1969" y2="639.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="632.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">human_reviewer_count</text>
+      <text x="1960" y="632.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <line x1="1585" y1="658.5" x2="1969" y2="658.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="652.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">flag_large_pr</text>
+      <text x="1960" y="652.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <rect x="1585" y="658.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1585" y1="678.0" x2="1969" y2="678.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="671.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">flag_self_merged</text>
+      <text x="1960" y="671.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <line x1="1585" y1="697.5" x2="1969" y2="697.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="691.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">flag_merged_no_approval</text>
+      <text x="1960" y="691.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <rect x="1585" y="697.5" width="384" height="18" fill="#F8FAFC"/>
+      <line x1="1585" y1="715.5" x2="1969" y2="715.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1596" y="710.5" class="sans" font-size="9.8" font-style="italic" fill="#64748B">+ 18 more domain cols (+ 3 lineage cols)</text>
+      <path d="M 1585 715.5 L 1969 715.5 L 1969 732.5 Q 1969 738.5 1963 738.5 L 1591 738.5 Q 1585 738.5 1585 732.5 Z" fill="#F1F5F9"/>
+      <text x="1594" y="729.5" class="sans" font-size="9.4" font-weight="500" fill="#475569">QuickLedger (61) &amp; MosaicHub (38) · 14 unmerged</text>
+    </g>
+
+    <g id="tbl_pr_reviewer" filter="url(#cardShadow)">
+      <rect x="1584" y="763.5" width="386" height="152.5" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 1584 771.5 Q 1584 763.5 1592 763.5 L 1962 763.5 Q 1970 763.5 1970 771.5 L 1970 794.5 L 1584 794.5 Z" fill="#047857"/>
+      <text x="1596" y="783.5" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">pr_reviewer</text>
+      <rect x="1899.0" y="770.0" width="62.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="1930.0" y="782.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">243 rows</text>
+      <line x1="1585" y1="814.0" x2="1969" y2="814.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="1592" y="797.3" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="1603" y="807.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="1620" y="807.9" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">id</text>
+      <text x="1960" y="807.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="1585" y="814.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1585" y1="833.5" x2="1969" y2="833.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="1592" y="816.8" width="22" height="13.5" rx="2.5" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.75"/>
+      <text x="1603" y="826.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#1E40AF">FK</text>
+      <text x="1620" y="827.4" class="mono" font-size="10.8" font-weight="600" fill="#0F172A">pull_request_id</text>
+      <text x="1960" y="827.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <line x1="1585" y1="853.0" x2="1969" y2="853.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="846.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">reviewer_login</text>
+      <text x="1960" y="846.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT NN</text>
+      <rect x="1585" y="853.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1585" y1="872.5" x2="1969" y2="872.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="866.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">is_bot</text>
+      <text x="1960" y="866.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <line x1="1585" y1="892.0" x2="1969" y2="892.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="885.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">matched_person_flag</text>
+      <text x="1960" y="885.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <path d="M 1585 892.0 L 1969 892.0 L 1969 909.0 Q 1969 915.0 1963 915.0 L 1591 915.0 Q 1585 915.0 1585 909.0 Z" fill="#F1F5F9"/>
+      <text x="1594" y="906.0" class="sans" font-size="9.4" font-weight="500" fill="#475569">142 bots · 101 matched human reviewers · +3 lineage</text>
+    </g>
+
+    <g id="tbl_pr_work_item" filter="url(#cardShadow)">
+      <rect x="1584" y="940.0" width="386" height="133.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 1584 948.0 Q 1584 940.0 1592 940.0 L 1962 940.0 Q 1970 940.0 1970 948.0 L 1970 971.0 L 1584 971.0 Z" fill="#047857"/>
+      <text x="1596" y="960.0" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">pr_work_item</text>
+      <rect x="1905.0" y="946.5" width="56.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="1933.0" y="959.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">7 rows</text>
+      <line x1="1585" y1="990.5" x2="1969" y2="990.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="1592" y="973.8" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="1603" y="983.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="1620" y="984.4" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">id</text>
+      <text x="1960" y="984.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="1585" y="990.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1585" y1="1010.0" x2="1969" y2="1010.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="1592" y="993.3" width="22" height="13.5" rx="2.5" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.75"/>
+      <text x="1603" y="1003.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#1E40AF">FK</text>
+      <text x="1620" y="1003.9" class="mono" font-size="10.8" font-weight="600" fill="#0F172A">pull_request_id</text>
+      <text x="1960" y="1003.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <line x1="1585" y1="1029.5" x2="1969" y2="1029.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="1592" y="1012.8" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="1603" y="1022.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="1620" y="1023.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">work_item_id</text>
+      <text x="1960" y="1023.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <rect x="1585" y="1029.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1585" y1="1049.0" x2="1969" y2="1049.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="1042.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">work_item_missing_flag</text>
+      <text x="1960" y="1042.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <path d="M 1585 1049.0 L 1969 1049.0 L 1969 1066.0 Q 1969 1072.0 1963 1072.0 L 1591 1072.0 Q 1585 1072.0 1585 1066.0 Z" fill="#F1F5F9"/>
+      <text x="1594" y="1063.0" class="sans" font-size="9.4" font-weight="500" fill="#475569">Bridge table · 7 PR-to-item links (0 missing) · +3 lineage</text>
+    </g>
+
+    <g id="tbl_commit_sprint_repo" filter="url(#cardShadow)">
+      <rect x="1584" y="1139.0" width="386" height="248.5" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 1584 1147.0 Q 1584 1139.0 1592 1139.0 L 1962 1139.0 Q 1970 1139.0 1970 1147.0 L 1970 1170.0 L 1584 1170.0 Z" fill="#047857"/>
+      <text x="1596" y="1159.0" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">commit_sprint_repo</text>
+      <rect x="1905.0" y="1145.5" width="56.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="1933.0" y="1158.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">35 rows</text>
+      <line x1="1585" y1="1189.5" x2="1969" y2="1189.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="1592" y="1172.8" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="1603" y="1182.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="1620" y="1183.4" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">id</text>
+      <text x="1960" y="1183.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="1585" y="1189.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1585" y1="1209.0" x2="1969" y2="1209.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="1592" y="1192.3" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="1603" y="1202.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="1620" y="1202.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">repo</text>
+      <text x="1960" y="1202.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT NN</text>
+      <line x1="1585" y1="1228.5" x2="1969" y2="1228.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="1592" y="1211.8" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="1603" y="1221.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="1620" y="1222.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">sprint_name</text>
+      <circle cx="1955" cy="1218.8" r="6.8" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+      <text x="1955" y="1221.8" text-anchor="middle" class="mono" font-size="8.3" font-weight="700" fill="#92400E">S</text>
+      <text x="1943" y="1222.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT NN</text>
+      <rect x="1585" y="1228.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1585" y1="1248.0" x2="1969" y2="1248.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="1241.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">start_date</text>
+      <text x="1960" y="1241.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="1585" y1="1267.5" x2="1969" y2="1267.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="1261.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">end_date</text>
+      <text x="1960" y="1261.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="1585" y="1267.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1585" y1="1287.0" x2="1969" y2="1287.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="1280.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">org</text>
+      <text x="1960" y="1280.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="1585" y1="1306.5" x2="1969" y2="1306.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="1300.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">commits</text>
+      <text x="1960" y="1300.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="1585" y="1306.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1585" y1="1326.0" x2="1969" y2="1326.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="1319.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">additions</text>
+      <text x="1960" y="1319.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <line x1="1585" y1="1345.5" x2="1969" y2="1345.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="1339.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">deletions</text>
+      <text x="1960" y="1339.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="1585" y="1345.5" width="384" height="18" fill="#F8FAFC"/>
+      <line x1="1585" y1="1363.5" x2="1969" y2="1363.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1596" y="1358.5" class="sans" font-size="9.8" font-style="italic" fill="#64748B">+ 1 more domain cols (+ 3 lineage cols)</text>
+      <path d="M 1585 1363.5 L 1969 1363.5 L 1969 1380.5 Q 1969 1386.5 1963 1386.5 L 1591 1386.5 Q 1585 1386.5 1585 1380.5 Z" fill="#F1F5F9"/>
+      <text x="1594" y="1377.5" class="sans" font-size="9.4" font-weight="500" fill="#475569">2/20 repos mapped in team_repo</text>
+    </g>
+
+    <g id="tbl_merged_pr_activity" filter="url(#cardShadow)">
+      <rect x="1584" y="1411.5" width="386" height="268.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 1584 1419.5 Q 1584 1411.5 1592 1411.5 L 1962 1411.5 Q 1970 1411.5 1970 1419.5 L 1970 1442.5 L 1584 1442.5 Z" fill="#047857"/>
+      <text x="1596" y="1431.5" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">merged_pr_activity</text>
+      <rect x="1899.0" y="1418.0" width="62.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="1930.0" y="1430.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">185 rows</text>
+      <line x1="1585" y1="1462.0" x2="1969" y2="1462.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="1592" y="1445.3" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="1603" y="1455.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="1620" y="1455.9" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">id</text>
+      <text x="1960" y="1455.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="1585" y="1462.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1585" y1="1481.5" x2="1969" y2="1481.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="1592" y="1464.8" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="1603" y="1474.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="1620" y="1475.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">repo</text>
+      <text x="1960" y="1475.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT NN</text>
+      <line x1="1585" y1="1501.0" x2="1969" y2="1501.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="1592" y="1484.3" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="1603" y="1494.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="1620" y="1494.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">sprint_name</text>
+      <circle cx="1955" cy="1491.2" r="6.8" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+      <text x="1955" y="1494.3" text-anchor="middle" class="mono" font-size="8.3" font-weight="700" fill="#92400E">S</text>
+      <text x="1943" y="1494.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT NN</text>
+      <rect x="1585" y="1501.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1585" y1="1520.5" x2="1969" y2="1520.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="1514.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">day_date</text>
+      <text x="1960" y="1514.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="1585" y1="1540.0" x2="1969" y2="1540.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="1533.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">pr_number</text>
+      <text x="1960" y="1533.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="1585" y="1540.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1585" y1="1559.5" x2="1969" y2="1559.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="1553.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">author</text>
+      <text x="1960" y="1553.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="1585" y1="1579.0" x2="1969" y2="1579.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="1572.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">author_matched_flag</text>
+      <text x="1960" y="1572.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <rect x="1585" y="1579.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1585" y1="1598.5" x2="1969" y2="1598.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="1592.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">additions</text>
+      <text x="1960" y="1592.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <line x1="1585" y1="1618.0" x2="1969" y2="1618.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="1611.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">deletions</text>
+      <text x="1960" y="1611.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="1585" y="1618.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1585" y1="1637.5" x2="1969" y2="1637.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="1631.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">is_outlier_gt_500k</text>
+      <text x="1960" y="1631.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <rect x="1585" y="1637.5" width="384" height="18" fill="#F8FAFC"/>
+      <line x1="1585" y1="1655.5" x2="1969" y2="1655.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1596" y="1650.5" class="sans" font-size="9.8" font-style="italic" fill="#64748B">+ 2 more domain cols (+ 3 lineage cols)</text>
+      <path d="M 1585 1655.5 L 1969 1655.5 L 1969 1672.5 Q 1969 1678.5 1963 1678.5 L 1591 1678.5 Q 1585 1678.5 1585 1672.5 Z" fill="#F1F5F9"/>
+      <text x="1594" y="1669.5" class="sans" font-size="9.4" font-weight="500" fill="#475569">2/20 repos mapped · 1 outlier &gt;500k lines</text>
+    </g>
+
+    <g id="tbl_commit_sprint_author" filter="url(#cardShadow)">
+      <rect x="1584" y="1715.5" width="386" height="230.5" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 1584 1723.5 Q 1584 1715.5 1592 1715.5 L 1962 1715.5 Q 1970 1715.5 1970 1723.5 L 1970 1746.5 L 1584 1746.5 Z" fill="#047857"/>
+      <text x="1596" y="1735.5" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">commit_sprint_author</text>
+      <rect x="1905.0" y="1722.0" width="56.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="1933.0" y="1734.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">53 rows</text>
+      <line x1="1585" y1="1766.0" x2="1969" y2="1766.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="1592" y="1749.3" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="1603" y="1759.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="1620" y="1759.9" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">id</text>
+      <text x="1960" y="1759.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="1585" y="1766.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1585" y1="1785.5" x2="1969" y2="1785.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="1592" y="1768.8" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="1603" y="1778.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="1620" y="1779.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">sprint_name</text>
+      <circle cx="1955" cy="1775.8" r="6.8" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+      <text x="1955" y="1778.8" text-anchor="middle" class="mono" font-size="8.3" font-weight="700" fill="#92400E">S</text>
+      <text x="1943" y="1779.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT NN</text>
+      <line x1="1585" y1="1805.0" x2="1969" y2="1805.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="1798.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">start_date</text>
+      <text x="1960" y="1798.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="1585" y="1805.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1585" y1="1824.5" x2="1969" y2="1824.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="1818.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">end_date</text>
+      <text x="1960" y="1818.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="1585" y1="1844.0" x2="1969" y2="1844.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="1837.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">author</text>
+      <text x="1960" y="1837.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT NN</text>
+      <rect x="1585" y="1844.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1585" y1="1863.5" x2="1969" y2="1863.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="1857.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">author_matched_flag</text>
+      <text x="1960" y="1857.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <line x1="1585" y1="1883.0" x2="1969" y2="1883.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="1876.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">commits</text>
+      <text x="1960" y="1876.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="1585" y="1883.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1585" y1="1902.5" x2="1969" y2="1902.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="1896.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">additions</text>
+      <text x="1960" y="1896.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <line x1="1585" y1="1922.0" x2="1969" y2="1922.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1620" y="1915.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">deletions</text>
+      <text x="1960" y="1915.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <path d="M 1585 1922.0 L 1969 1922.0 L 1969 1939.0 Q 1969 1945.0 1963 1945.0 L 1591 1945.0 Q 1585 1945.0 1585 1939.0 Z" fill="#F1F5F9"/>
+      <text x="1594" y="1936.0" class="sans" font-size="9.4" font-weight="500" fill="#475569">13 unmatched authors · backfills merged_pr · +3 lineage</text>
+    </g>
+
+    <g id="tbl_team" filter="url(#cardShadow)">
+      <rect x="1084" y="296" width="386" height="152.5" rx="8" fill="#FFFFFF" stroke="#4338CA" stroke-width="2.2"/>
+      <path d="M 1084 304 Q 1084 296 1092 296 L 1462 296 Q 1470 296 1470 304 L 1470 327 L 1084 327 Z" fill="#4338CA"/>
+      <text x="1096" y="316" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">team</text>
+      <rect x="1405.0" y="302.5" width="56.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="1433.0" y="315" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">46 rows</text>
+      <line x1="1085" y1="346.5" x2="1469" y2="346.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="1092" y="329.8" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="1103" y="339.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="1120" y="340.4" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">team_key</text>
+      <text x="1460" y="340.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="1085" y="346.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1085" y1="366.0" x2="1469" y2="366.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="359.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">team_name</text>
+      <text x="1460" y="359.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT NN</text>
+      <line x1="1085" y1="385.5" x2="1469" y2="385.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="379.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">project</text>
+      <text x="1460" y="379.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="1085" y="385.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1085" y1="405.0" x2="1469" y2="405.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="398.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">organization</text>
+      <text x="1460" y="398.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT NN</text>
+      <line x1="1085" y1="424.5" x2="1469" y2="424.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="418.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">in_team_org_map</text>
+      <text x="1460" y="418.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <path d="M 1085 424.5 L 1469 424.5 L 1469 441.5 Q 1469 447.5 1463 447.5 L 1091 447.5 Q 1085 447.5 1085 441.5 Z" fill="#F1F5F9"/>
+      <text x="1094" y="438.5" class="sans" font-size="9.4" font-weight="500" fill="#475569">HUB · 11 teams org=&#x27;Unknown&#x27; · +3 lineage</text>
+    </g>
+
+    <g id="tbl_sprint" filter="url(#cardShadow)">
+      <rect x="1084" y="482.5" width="386" height="248.5" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 1084 490.5 Q 1084 482.5 1092 482.5 L 1462 482.5 Q 1470 482.5 1470 490.5 L 1470 513.5 L 1084 513.5 Z" fill="#4338CA"/>
+      <text x="1096" y="502.5" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">sprint</text>
+      <rect x="1399.0" y="489.0" width="62.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="1430.0" y="501.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">130 rows</text>
+      <line x1="1085" y1="533.0" x2="1469" y2="533.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="1092" y="516.3" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="1103" y="526.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="1120" y="526.9" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">id</text>
+      <text x="1460" y="526.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="1085" y="533.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1085" y1="552.5" x2="1469" y2="552.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="1092" y="535.8" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="1103" y="545.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="1120" y="546.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">team_key</text>
+      <text x="1460" y="546.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="1085" y1="572.0" x2="1469" y2="572.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="565.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">sprint_name</text>
+      <text x="1460" y="565.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT NN</text>
+      <rect x="1085" y="572.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1085" y1="591.5" x2="1469" y2="591.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="585.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">raw_sprint_name</text>
+      <text x="1460" y="585.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="1085" y1="611.0" x2="1469" y2="611.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="604.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">project</text>
+      <text x="1460" y="604.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="1085" y="611.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1085" y1="630.5" x2="1469" y2="630.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="624.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">alm</text>
+      <text x="1460" y="624.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="1085" y1="650.0" x2="1469" y2="650.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="643.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">start_date</text>
+      <text x="1460" y="643.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="1085" y="650.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1085" y1="669.5" x2="1469" y2="669.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="663.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">end_date</text>
+      <text x="1460" y="663.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="1085" y1="689.0" x2="1469" y2="689.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="682.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">is_current</text>
+      <text x="1460" y="682.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <rect x="1085" y="689.0" width="384" height="18" fill="#F8FAFC"/>
+      <line x1="1085" y1="707.0" x2="1469" y2="707.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1096" y="702.0" class="sans" font-size="9.8" font-style="italic" fill="#64748B">+ 1 more domain cols (+ 3 lineage cols)</text>
+      <path d="M 1085 707.0 L 1469 707.0 L 1469 724.0 Q 1469 730.0 1463 730.0 L 1091 730.0 Q 1085 730.0 1085 724.0 Z" fill="#F1F5F9"/>
+      <text x="1094" y="721.0" class="sans" font-size="9.4" font-weight="500" fill="#475569">Sprint 22–25 · 2026-11-18..2027-01-12</text>
+    </g>
+
+    <g id="tbl_team_repo" filter="url(#cardShadow)">
+      <rect x="1084" y="1007" width="386" height="133.0" rx="8" fill="#FFFFFF" stroke="#4338CA" stroke-width="2.2"/>
+      <path d="M 1084 1015 Q 1084 1007 1092 1007 L 1462 1007 Q 1470 1007 1470 1015 L 1470 1038 L 1084 1038 Z" fill="#4338CA"/>
+      <text x="1096" y="1027" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">team_repo</text>
+      <rect x="1405.0" y="1013.5" width="56.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="1433.0" y="1026" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">7 rows</text>
+      <line x1="1085" y1="1057.5" x2="1469" y2="1057.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="1092" y="1040.8" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="1103" y="1050.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="1120" y="1051.4" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">id</text>
+      <text x="1460" y="1051.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="1085" y="1057.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1085" y1="1077.0" x2="1469" y2="1077.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="1092" y="1060.3" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="1103" y="1070.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="1120" y="1070.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">team_key</text>
+      <text x="1460" y="1070.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="1085" y1="1096.5" x2="1469" y2="1096.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="1090.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">team_name</text>
+      <text x="1460" y="1090.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT NN</text>
+      <rect x="1085" y="1096.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1085" y1="1116.0" x2="1469" y2="1116.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="1109.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">repo</text>
+      <text x="1460" y="1109.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT NN</text>
+      <path d="M 1085 1116.0 L 1469 1116.0 L 1469 1133.0 Q 1469 1139.0 1463 1139.0 L 1091 1139.0 Q 1085 1139.0 1085 1133.0 Z" fill="#F1F5F9"/>
+      <text x="1094" y="1130.0" class="sans" font-size="9.4" font-weight="500" fill="#475569">HUB · 7 mapped repos · +3 lineage</text>
+    </g>
+
+    <g id="tbl_settings" filter="url(#cardShadow)">
+      <rect x="1084" y="1168.0" width="386" height="113.5" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 1084 1176.0 Q 1084 1168.0 1092 1168.0 L 1462 1168.0 Q 1470 1168.0 1470 1176.0 L 1470 1199.0 L 1084 1199.0 Z" fill="#4338CA"/>
+      <text x="1096" y="1188.0" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">settings</text>
+      <rect x="1405.0" y="1174.5" width="56.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="1433.0" y="1187.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">3 rows</text>
+      <line x1="1085" y1="1218.5" x2="1469" y2="1218.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="1092" y="1201.8" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="1103" y="1211.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="1120" y="1212.4" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">key</text>
+      <text x="1460" y="1212.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="1085" y="1218.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1085" y1="1238.0" x2="1469" y2="1238.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="1231.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">value</text>
+      <text x="1460" y="1231.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT NN</text>
+      <line x1="1085" y1="1257.5" x2="1469" y2="1257.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="1251.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">description</text>
+      <text x="1460" y="1251.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <path d="M 1085 1257.5 L 1469 1257.5 L 1469 1274.5 Q 1469 1280.5 1463 1280.5 L 1091 1280.5 Q 1085 1280.5 1085 1274.5 Z" fill="#F1F5F9"/>
+      <text x="1094" y="1271.5" class="sans" font-size="9.4" font-weight="500" fill="#475569">Drives v_week_window &amp; v_agile_team_*</text>
+    </g>
+
+    <g id="tbl_role" filter="url(#cardShadow)">
+      <rect x="1084" y="1305.5" width="386" height="113.5" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 1084 1313.5 Q 1084 1305.5 1092 1305.5 L 1462 1305.5 Q 1470 1305.5 1470 1313.5 L 1470 1336.5 L 1084 1336.5 Z" fill="#4338CA"/>
+      <text x="1096" y="1325.5" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">role</text>
+      <rect x="1405.0" y="1312.0" width="56.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="1433.0" y="1324.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">5 rows</text>
+      <line x1="1085" y1="1356.0" x2="1469" y2="1356.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="1092" y="1339.3" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="1103" y="1349.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="1120" y="1349.9" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">role_id</text>
+      <text x="1460" y="1349.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="1085" y="1356.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1085" y1="1375.5" x2="1469" y2="1375.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="1369.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">display_name</text>
+      <text x="1460" y="1369.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT NN</text>
+      <line x1="1085" y1="1395.0" x2="1469" y2="1395.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="1388.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">description</text>
+      <text x="1460" y="1388.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <path d="M 1085 1395.0 L 1469 1395.0 L 1469 1412.0 Q 1469 1418.0 1463 1418.0 L 1091 1418.0 Q 1085 1418.0 1085 1412.0 Z" fill="#F1F5F9"/>
+      <text x="1094" y="1409.0" class="sans" font-size="9.4" font-weight="500" fill="#475569">5 roles from config/roles.yaml · +3 lineage</text>
+    </g>
+
+    <g id="tbl_persona_metric" filter="url(#cardShadow)">
+      <rect x="1084" y="1443.0" width="386" height="190.0" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5,3.5"/>
+      <path d="M 1084 1451.0 Q 1084 1443.0 1092 1443.0 L 1462 1443.0 Q 1470 1443.0 1470 1451.0 L 1470 1474.0 L 1084 1474.0 Z" fill="#64748B"/>
+      <text x="1096" y="1463.0" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">persona_metric</text>
+      <rect x="1405.0" y="1449.5" width="56.0" height="18" rx="9" fill="#E2E8F0"/>
+      <text x="1433.0" y="1462.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#475569">0 rows</text>
+      <line x1="1085" y1="1493.5" x2="1469" y2="1493.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="1092" y="1476.8" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="1103" y="1486.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="1120" y="1487.4" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">id</text>
+      <text x="1460" y="1487.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="1085" y="1493.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1085" y1="1513.0" x2="1469" y2="1513.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="1506.9" class="mono" font-size="10.8" font-weight="400" fill="#64748B">section</text>
+      <text x="1460" y="1506.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="1085" y1="1532.5" x2="1469" y2="1532.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="1526.4" class="mono" font-size="10.8" font-weight="400" fill="#64748B">metric</text>
+      <text x="1460" y="1526.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="1085" y="1532.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1085" y1="1552.0" x2="1469" y2="1552.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="1545.9" class="mono" font-size="10.8" font-weight="400" fill="#64748B">definition</text>
+      <text x="1460" y="1545.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="1085" y1="1571.5" x2="1469" y2="1571.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="1565.4" class="mono" font-size="10.8" font-weight="400" fill="#64748B">source</text>
+      <text x="1460" y="1565.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="1085" y="1571.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1085" y1="1591.0" x2="1469" y2="1591.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="1584.9" class="mono" font-size="10.8" font-weight="400" fill="#64748B">status</text>
+      <text x="1460" y="1584.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="1085" y="1591.0" width="384" height="18" fill="#F8FAFC"/>
+      <line x1="1085" y1="1609.0" x2="1469" y2="1609.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1096" y="1604.0" class="sans" font-size="9.8" font-style="italic" fill="#64748B">+ 9 more domain cols (+ 3 lineage cols)</text>
+      <path d="M 1085 1609.0 L 1469 1609.0 L 1469 1626.0 Q 1469 1632.0 1463 1632.0 L 1091 1632.0 Q 1085 1632.0 1085 1626.0 Z" fill="#F1F5F9"/>
+      <text x="1094" y="1623.0" class="sans" font-size="9.4" font-weight="500" fill="#475569">Empty placeholder (8 role flag cols omitted)</text>
+    </g>
+
+    <g id="tbl_backlog_snapshot" filter="url(#cardShadow)">
+      <rect x="1084" y="1727.0" width="386" height="287.5" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 1084 1735.0 Q 1084 1727.0 1092 1727.0 L 1462 1727.0 Q 1470 1727.0 1470 1735.0 L 1470 1758.0 L 1084 1758.0 Z" fill="#0369A1"/>
+      <text x="1096" y="1747.0" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">backlog_snapshot</text>
+      <rect x="1405.0" y="1733.5" width="56.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="1433.0" y="1746.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">38 rows</text>
+      <line x1="1085" y1="1777.5" x2="1469" y2="1777.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="1092" y="1760.8" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="1103" y="1770.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="1120" y="1771.4" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">id</text>
+      <text x="1460" y="1771.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="1085" y="1777.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1085" y1="1797.0" x2="1469" y2="1797.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="1092" y="1780.3" width="22" height="13.5" rx="2.5" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.75"/>
+      <text x="1103" y="1790.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#1E40AF">FK</text>
+      <text x="1120" y="1790.9" class="mono" font-size="10.8" font-weight="600" fill="#0F172A">team_key</text>
+      <text x="1460" y="1790.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="1085" y1="1816.5" x2="1469" y2="1816.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="1810.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">business_sp</text>
+      <text x="1460" y="1810.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <rect x="1085" y="1816.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1085" y1="1836.0" x2="1469" y2="1836.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="1829.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">technical_sp</text>
+      <text x="1460" y="1829.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <line x1="1085" y1="1855.5" x2="1469" y2="1855.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="1849.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">total_sp</text>
+      <text x="1460" y="1849.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <rect x="1085" y="1855.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1085" y1="1875.0" x2="1469" y2="1875.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="1868.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">completed_sp</text>
+      <text x="1460" y="1868.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <line x1="1085" y1="1894.5" x2="1469" y2="1894.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="1888.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">remain_sp</text>
+      <text x="1460" y="1888.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <rect x="1085" y="1894.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1085" y1="1914.0" x2="1469" y2="1914.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="1907.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">refined_sp</text>
+      <text x="1460" y="1907.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <line x1="1085" y1="1933.5" x2="1469" y2="1933.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="1927.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">tech_debt_sp</text>
+      <text x="1460" y="1927.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <rect x="1085" y="1933.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1085" y1="1953.0" x2="1469" y2="1953.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="1946.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">avg_velocity</text>
+      <text x="1460" y="1946.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <line x1="1085" y1="1972.5" x2="1469" y2="1972.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="1966.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">sprints_required</text>
+      <text x="1460" y="1966.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <rect x="1085" y="1972.5" width="384" height="18" fill="#F8FAFC"/>
+      <line x1="1085" y1="1990.5" x2="1469" y2="1990.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1096" y="1985.5" class="sans" font-size="9.8" font-style="italic" fill="#64748B">+ 6 more domain cols (+ 3 lineage cols)</text>
+      <path d="M 1085 1990.5 L 1469 1990.5 L 1469 2007.5 Q 1469 2013.5 1463 2013.5 L 1091 2013.5 Q 1085 2013.5 1085 2007.5 Z" fill="#F1F5F9"/>
+      <text x="1094" y="2004.5" class="sans" font-size="9.4" font-weight="500" fill="#475569">Team-level backlog health snapshot</text>
+    </g>
+
+    <g id="tbl_delivery_performance" filter="url(#cardShadow)">
+      <rect x="1084" y="2040.5" width="386" height="248.5" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 1084 2048.5 Q 1084 2040.5 1092 2040.5 L 1462 2040.5 Q 1470 2040.5 1470 2048.5 L 1470 2071.5 L 1084 2071.5 Z" fill="#0369A1"/>
+      <text x="1096" y="2060.5" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">delivery_performance</text>
+      <rect x="1399.0" y="2047.0" width="62.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="1430.0" y="2059.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">156 rows</text>
+      <line x1="1085" y1="2091.0" x2="1469" y2="2091.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="1092" y="2074.3" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="1103" y="2084.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="1120" y="2084.9" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">id</text>
+      <text x="1460" y="2084.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="1085" y="2091.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1085" y1="2110.5" x2="1469" y2="2110.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="1092" y="2093.8" width="22" height="13.5" rx="2.5" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.75"/>
+      <text x="1103" y="2103.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#1E40AF">FK</text>
+      <text x="1120" y="2104.4" class="mono" font-size="10.8" font-weight="600" fill="#0F172A">team_key</text>
+      <text x="1460" y="2104.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="1085" y1="2130.0" x2="1469" y2="2130.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="2123.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">dataset</text>
+      <text x="1460" y="2123.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="1085" y="2130.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1085" y1="2149.5" x2="1469" y2="2149.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="2143.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">project</text>
+      <text x="1460" y="2143.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="1085" y1="2169.0" x2="1469" y2="2169.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="2162.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">metric_x</text>
+      <text x="1460" y="2162.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <rect x="1085" y="2169.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1085" y1="2188.5" x2="1469" y2="2188.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="2182.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">metric_y</text>
+      <text x="1460" y="2182.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <line x1="1085" y1="2208.0" x2="1469" y2="2208.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="2201.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">label_x</text>
+      <text x="1460" y="2201.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="1085" y="2208.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="1085" y1="2227.5" x2="1469" y2="2227.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="2221.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">label_y</text>
+      <text x="1460" y="2221.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="1085" y1="2247.0" x2="1469" y2="2247.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1120" y="2240.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">meta_sprints_used</text>
+      <text x="1460" y="2240.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="1085" y="2247.0" width="384" height="18" fill="#F8FAFC"/>
+      <line x1="1085" y1="2265.0" x2="1469" y2="2265.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="1096" y="2260.0" class="sans" font-size="9.8" font-style="italic" fill="#64748B">+ 1 more domain cols (+ 3 lineage cols)</text>
+      <path d="M 1085 2265.0 L 1469 2265.0 L 1469 2282.0 Q 1469 2288.0 1463 2288.0 L 1091 2288.0 Q 1085 2288.0 1085 2282.0 Z" fill="#F1F5F9"/>
+      <text x="1094" y="2279.0" class="sans" font-size="9.4" font-weight="500" fill="#475569">Multi-sprint delivery health snapshot</text>
+    </g>
+
+    <g id="tbl_copilot_contribution_sprint" filter="url(#cardShadow)">
+      <rect x="2096" y="296" width="386" height="248.5" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 2096 304 Q 2096 296 2104 296 L 2474 296 Q 2482 296 2482 304 L 2482 327 L 2096 327 Z" fill="#B45309"/>
+      <text x="2108" y="316" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">copilot_contribution_sprint</text>
+      <rect x="2417.0" y="302.5" width="56.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="2445.0" y="315" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">3 rows</text>
+      <line x1="2097" y1="346.5" x2="2481" y2="346.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="2104" y="329.8" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="2115" y="339.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="2132" y="340.4" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">id</text>
+      <text x="2472" y="340.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="2097" y="346.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="2097" y1="366.0" x2="2481" y2="366.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="2104" y="349.3" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="2115" y="359.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="2132" y="359.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">sprint_name</text>
+      <circle cx="2467" cy="356.2" r="6.8" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+      <text x="2467" y="359.4" text-anchor="middle" class="mono" font-size="8.3" font-weight="700" fill="#92400E">S</text>
+      <text x="2455" y="359.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT NN</text>
+      <line x1="2097" y1="385.5" x2="2481" y2="385.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="379.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">start_date</text>
+      <text x="2472" y="379.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="2097" y="385.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="2097" y1="405.0" x2="2481" y2="405.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="398.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">end_date</text>
+      <text x="2472" y="398.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="2097" y1="424.5" x2="2481" y2="424.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="418.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">lines_added_total</text>
+      <text x="2472" y="418.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="2097" y="424.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="2097" y1="444.0" x2="2481" y2="444.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="437.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">lines_added_by_copilot</text>
+      <text x="2472" y="437.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <line x1="2097" y1="463.5" x2="2481" y2="463.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="457.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">copilot_contribution_pct</text>
+      <text x="2472" y="457.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <rect x="2097" y="463.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="2097" y1="483.0" x2="2481" y2="483.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="476.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">outlier_lines_excluded</text>
+      <text x="2472" y="476.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <line x1="2097" y1="502.5" x2="2481" y2="502.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="496.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">adjusted_copilot_contribution_pct</text>
+      <text x="2472" y="496.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <rect x="2097" y="502.5" width="384" height="18" fill="#F8FAFC"/>
+      <line x1="2097" y1="520.5" x2="2481" y2="520.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2108" y="515.5" class="sans" font-size="9.8" font-style="italic" fill="#64748B">+ 2 more domain cols (+ 3 lineage cols)</text>
+      <path d="M 2097 520.5 L 2481 520.5 L 2481 537.5 Q 2481 543.5 2475 543.5 L 2103 543.5 Q 2097 543.5 2097 537.5 Z" fill="#F1F5F9"/>
+      <text x="2106" y="534.5" class="sans" font-size="9.4" font-weight="500" fill="#475569">Sprint 23 adjusted: 26.45% (raw 2.2%)</text>
+    </g>
+
+    <g id="tbl_copilot_model_sprint" filter="url(#cardShadow)">
+      <rect x="2096" y="570.5" width="386" height="152.5" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 2096 578.5 Q 2096 570.5 2104 570.5 L 2474 570.5 Q 2482 570.5 2482 578.5 L 2482 601.5 L 2096 601.5 Z" fill="#B45309"/>
+      <text x="2108" y="590.5" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">copilot_model_sprint</text>
+      <rect x="2417.0" y="577.0" width="56.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="2445.0" y="589.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">48 rows</text>
+      <line x1="2097" y1="621.0" x2="2481" y2="621.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="2104" y="604.3" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="2115" y="614.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="2132" y="614.9" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">id</text>
+      <text x="2472" y="614.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="2097" y="621.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="2097" y1="640.5" x2="2481" y2="640.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="2104" y="623.8" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="2115" y="633.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="2132" y="634.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">sprint_name</text>
+      <circle cx="2467" cy="630.8" r="6.8" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+      <text x="2467" y="633.9" text-anchor="middle" class="mono" font-size="8.3" font-weight="700" fill="#92400E">S</text>
+      <text x="2455" y="634.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT NN</text>
+      <line x1="2097" y1="660.0" x2="2481" y2="660.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="653.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">model</text>
+      <text x="2472" y="653.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT NN</text>
+      <rect x="2097" y="660.0" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="2097" y1="679.5" x2="2481" y2="679.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="673.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">code_generations</text>
+      <text x="2472" y="673.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <line x1="2097" y1="699.0" x2="2481" y2="699.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="692.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">interactions</text>
+      <text x="2472" y="692.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <path d="M 2097 699.0 L 2481 699.0 L 2481 716.0 Q 2481 722.0 2475 722.0 L 2103 722.0 Q 2097 722.0 2097 716.0 Z" fill="#F1F5F9"/>
+      <text x="2106" y="713.0" class="sans" font-size="9.4" font-weight="500" fill="#475569">Sprint-level model usage · +3 lineage</text>
+    </g>
+
+    <g id="tbl_copilot_model_day" filter="url(#cardShadow)">
+      <rect x="2096" y="749.0" width="386" height="172.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 2096 757.0 Q 2096 749.0 2104 749.0 L 2474 749.0 Q 2482 749.0 2482 757.0 L 2482 780.0 L 2096 780.0 Z" fill="#B45309"/>
+      <text x="2108" y="769.0" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">copilot_model_day</text>
+      <rect x="2411.0" y="755.5" width="62.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="2442.0" y="768.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">267 rows</text>
+      <line x1="2097" y1="799.5" x2="2481" y2="799.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="2104" y="782.8" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="2115" y="792.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="2132" y="793.4" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">id</text>
+      <text x="2472" y="793.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="2097" y="799.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="2097" y1="819.0" x2="2481" y2="819.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="812.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">day_date</text>
+      <text x="2472" y="812.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT NN</text>
+      <line x1="2097" y1="838.5" x2="2481" y2="838.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="2104" y="821.8" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="2115" y="831.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="2132" y="832.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">sprint_name</text>
+      <circle cx="2467" cy="828.8" r="6.8" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+      <text x="2467" y="831.9" text-anchor="middle" class="mono" font-size="8.3" font-weight="700" fill="#92400E">S</text>
+      <text x="2455" y="832.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="2097" y="838.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="2097" y1="858.0" x2="2481" y2="858.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="851.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">model</text>
+      <text x="2472" y="851.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT NN</text>
+      <line x1="2097" y1="877.5" x2="2481" y2="877.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="871.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">code_generations</text>
+      <text x="2472" y="871.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="2097" y="877.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="2097" y1="897.0" x2="2481" y2="897.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="890.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">interactions</text>
+      <text x="2472" y="890.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <path d="M 2097 897.0 L 2481 897.0 L 2481 914.0 Q 2481 920.0 2475 920.0 L 2103 920.0 Q 2097 920.0 2097 914.0 Z" fill="#F1F5F9"/>
+      <text x="2106" y="911.0" class="sans" font-size="9.4" font-weight="500" fill="#475569">Daily model usage (no team_key) · +3 lineage</text>
+    </g>
+
+    <g id="tbl_copilot_developer_day" filter="url(#cardShadow)">
+      <rect x="2096" y="1046.0" width="386" height="250.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 2096 1054.0 Q 2096 1046.0 2104 1046.0 L 2474 1046.0 Q 2482 1046.0 2482 1054.0 L 2482 1077.0 L 2096 1077.0 Z" fill="#B45309"/>
+      <text x="2108" y="1066.0" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">copilot_developer_day</text>
+      <rect x="2399.0" y="1052.5" width="74.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="2436.0" y="1065.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">1,239 rows</text>
+      <line x1="2097" y1="1096.5" x2="2481" y2="1096.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="2104" y="1079.8" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="2115" y="1089.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="2132" y="1090.4" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">id</text>
+      <text x="2472" y="1090.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="2097" y="1096.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="2097" y1="1116.0" x2="2481" y2="1116.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="2104" y="1099.3" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="2115" y="1109.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="2132" y="1109.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">repo</text>
+      <text x="2472" y="1109.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="2097" y1="1135.5" x2="2481" y2="1135.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="1129.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">day_date</text>
+      <text x="2472" y="1129.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="2097" y="1135.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="2097" y1="1155.0" x2="2481" y2="1155.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="1148.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">developer</text>
+      <text x="2472" y="1148.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="2097" y1="1174.5" x2="2481" y2="1174.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="1168.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">developer_matched_flag</text>
+      <text x="2472" y="1168.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT NN</text>
+      <rect x="2097" y="1174.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="2097" y1="1194.0" x2="2481" y2="1194.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="1187.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">tokens</text>
+      <text x="2472" y="1187.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <line x1="2097" y1="1213.5" x2="2481" y2="1213.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="1207.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">interactions</text>
+      <text x="2472" y="1207.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="2097" y="1213.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="2097" y1="1233.0" x2="2481" y2="1233.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="1226.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">lines_added</text>
+      <text x="2472" y="1226.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <line x1="2097" y1="1252.5" x2="2481" y2="1252.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="1246.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">lines_deleted</text>
+      <text x="2472" y="1246.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="2097" y="1252.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="2097" y1="1272.0" x2="2481" y2="1272.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="1265.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">branch</text>
+      <text x="2472" y="1265.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <path d="M 2097 1272.0 L 2481 1272.0 L 2481 1289.0 Q 2481 1295.0 2475 1295.0 L 2103 1295.0 Q 2097 1295.0 2097 1289.0 Z" fill="#F1F5F9"/>
+      <text x="2106" y="1286.0" class="sans" font-size="9.4" font-weight="500" fill="#475569">2/2 repos mapped · 656 unmatched devs · +3 lineage</text>
+    </g>
+
+    <g id="tbl_copilot_cost" filter="url(#cardShadow)">
+      <rect x="2096" y="1324.0" width="386" height="289.0" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.2"/>
+      <path d="M 2096 1332.0 Q 2096 1324.0 2104 1324.0 L 2474 1324.0 Q 2482 1324.0 2482 1332.0 L 2482 1355.0 L 2096 1355.0 Z" fill="#B45309"/>
+      <text x="2108" y="1344.0" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF">copilot_cost</text>
+      <rect x="2411.0" y="1330.5" width="62.0" height="18" rx="9" fill="rgba(15,23,42,0.35)"/>
+      <text x="2442.0" y="1343.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#F8FAFC">177 rows</text>
+      <line x1="2097" y1="1374.5" x2="2481" y2="1374.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="2104" y="1357.8" width="22" height="13.5" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.75"/>
+      <text x="2115" y="1367.6" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#92400E">PK</text>
+      <text x="2132" y="1368.4" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">id</text>
+      <text x="2472" y="1368.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">INT</text>
+      <rect x="2097" y="1374.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="2097" y1="1394.0" x2="2481" y2="1394.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="1387.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">breakdown</text>
+      <text x="2472" y="1387.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT NN</text>
+      <line x1="2097" y1="1413.5" x2="2481" y2="1413.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="1407.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">day_date</text>
+      <text x="2472" y="1407.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="2097" y="1413.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="2097" y1="1433.0" x2="2481" y2="1433.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <rect x="2104" y="1416.3" width="22" height="13.5" rx="2.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.75" stroke-dasharray="2.5,1.8"/>
+      <text x="2115" y="1426.1" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">fk</text>
+      <text x="2132" y="1426.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">sprint_name</text>
+      <circle cx="2467" cy="1423.2" r="6.8" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+      <text x="2467" y="1426.3" text-anchor="middle" class="mono" font-size="8.3" font-weight="700" fill="#92400E">S</text>
+      <text x="2455" y="1426.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="2097" y1="1452.5" x2="2481" y2="1452.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="1446.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">team_group</text>
+      <text x="2472" y="1446.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="2097" y="1452.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="2097" y1="1472.0" x2="2481" y2="1472.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="1465.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">sku</text>
+      <text x="2472" y="1465.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <line x1="2097" y1="1491.5" x2="2481" y2="1491.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="1485.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">organization</text>
+      <text x="2472" y="1485.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT</text>
+      <rect x="2097" y="1491.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="2097" y1="1511.0" x2="2481" y2="1511.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="1504.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">currency</text>
+      <text x="2472" y="1504.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">TEXT NN</text>
+      <line x1="2097" y1="1530.5" x2="2481" y2="1530.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="1524.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">gross_usd</text>
+      <text x="2472" y="1524.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <rect x="2097" y="1530.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="2097" y1="1550.0" x2="2481" y2="1550.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="1543.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">net_usd</text>
+      <text x="2472" y="1543.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <line x1="2097" y1="1569.5" x2="2481" y2="1569.5" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="1563.4" class="mono" font-size="10.8" font-weight="400" fill="#334155">discount_usd</text>
+      <text x="2472" y="1563.2" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <rect x="2097" y="1569.5" width="384" height="19.5" fill="#F8FAFC"/>
+      <line x1="2097" y1="1589.0" x2="2481" y2="1589.0" stroke="#EEF2F6" stroke-width="0.9"/>
+      <text x="2132" y="1582.9" class="mono" font-size="10.8" font-weight="400" fill="#334155">quantity</text>
+      <text x="2472" y="1582.7" text-anchor="end" class="mono" font-size="9.3" fill="#94A3B8">REAL</text>
+      <path d="M 2097 1589.0 L 2481 1589.0 L 2481 1606.0 Q 2481 1612.0 2475 1612.0 L 2103 1612.0 Q 2097 1612.0 2097 1606.0 Z" fill="#FEF2F2"/>
+      <text x="2106" y="1603.0" class="sans" font-size="9.4" font-weight="700" fill="#991B1B">6 breakdowns! ALWAYS use v_cost_* views</text>
+    </g>
+  </g>
+
+  <!-- Relationships (Crow's Foot Notation) -->
+  <g id="relationships">
+<path d="M 536.0 216.0 L 1538.0 216.0" fill="none" stroke="#F6F8FB" stroke-width="6.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 536.0 216.0 L 1538.0 216.0" fill="none" stroke="#4338CA" stroke-width="2.10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1277.0 296.0 L 1277.0 216.0" fill="none" stroke="#F6F8FB" stroke-width="6.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1277.0 296.0 L 1277.0 216.0" fill="none" stroke="#4338CA" stroke-width="2.10" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1271.8" y1="290.5" x2="1282.2" y2="290.5" stroke="#4338CA" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1271.8" y1="286.5" x2="1282.2" y2="286.5" stroke="#4338CA" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="1277.0" cy="216.0" r="3.3" fill="#4338CA" stroke="#F6F8FB" stroke-width="1.4"/>
+<path d="M 536.0 216.0 L 536.0 1893.8" fill="none" stroke="#F6F8FB" stroke-width="5.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 536.0 216.0 L 536.0 1893.8" fill="none" stroke="#4338CA" stroke-width="1.90" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="536.0" cy="216.0" r="3.3" fill="#4338CA" stroke="#F6F8FB" stroke-width="1.4"/>
+<path d="M 536.0 356.2 L 482.0 356.2" fill="none" stroke="#4338CA" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 482.0 350.8 L 492.0 356.2 L 482.0 361.8" fill="none" stroke="#4338CA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="495.5" cy="356.2" r="3.1" fill="#F6F8FB" stroke="#4338CA" stroke-width="1.5"/>
+<circle cx="536.0" cy="356.2" r="3.3" fill="#4338CA" stroke="#F6F8FB" stroke-width="1.4"/>
+<path d="M 536.0 969.2 L 482.0 969.2" fill="none" stroke="#4338CA" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<path d="M 482.0 963.8 L 492.0 969.2 L 482.0 974.8" fill="none" stroke="#4338CA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="495.5" cy="969.2" r="3.1" fill="#F6F8FB" stroke="#4338CA" stroke-width="1.5"/>
+<circle cx="536.0" cy="969.2" r="3.3" fill="#4338CA" stroke="#F6F8FB" stroke-width="1.4"/>
+<path d="M 536.0 356.2 L 590.0 356.2" fill="none" stroke="#4338CA" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 590.0 361.8 L 580.0 356.2 L 590.0 350.8" fill="none" stroke="#4338CA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="576.5" cy="356.2" r="3.1" fill="#F6F8FB" stroke="#4338CA" stroke-width="1.5"/>
+<circle cx="536.0" cy="356.2" r="3.3" fill="#4338CA" stroke="#F6F8FB" stroke-width="1.4"/>
+<path d="M 536.0 648.2 L 590.0 648.2" fill="none" stroke="#4338CA" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 590.0 653.8 L 580.0 648.2 L 590.0 642.8" fill="none" stroke="#4338CA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="576.5" cy="648.2" r="3.1" fill="#F6F8FB" stroke="#4338CA" stroke-width="1.5"/>
+<circle cx="536.0" cy="648.2" r="3.3" fill="#4338CA" stroke="#F6F8FB" stroke-width="1.4"/>
+<path d="M 536.0 920.8 L 590.0 920.8" fill="none" stroke="#4338CA" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 590.0 926.2 L 580.0 920.8 L 590.0 915.2" fill="none" stroke="#4338CA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="576.5" cy="920.8" r="3.1" fill="#F6F8FB" stroke="#4338CA" stroke-width="1.5"/>
+<circle cx="536.0" cy="920.8" r="3.3" fill="#4338CA" stroke="#F6F8FB" stroke-width="1.4"/>
+<path d="M 536.0 1193.2 L 590.0 1193.2" fill="none" stroke="#4338CA" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 590.0 1198.8 L 580.0 1193.2 L 590.0 1187.8" fill="none" stroke="#4338CA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="576.5" cy="1193.2" r="3.1" fill="#F6F8FB" stroke="#4338CA" stroke-width="1.5"/>
+<circle cx="536.0" cy="1193.2" r="3.3" fill="#4338CA" stroke="#F6F8FB" stroke-width="1.4"/>
+<path d="M 536.0 1407.2 L 590.0 1407.2" fill="none" stroke="#4338CA" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 590.0 1412.8 L 580.0 1407.2 L 590.0 1401.8" fill="none" stroke="#4338CA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="576.5" cy="1407.2" r="3.1" fill="#F6F8FB" stroke="#4338CA" stroke-width="1.5"/>
+<circle cx="536.0" cy="1407.2" r="3.3" fill="#4338CA" stroke="#F6F8FB" stroke-width="1.4"/>
+<path d="M 536.0 1660.2 L 590.0 1660.2" fill="none" stroke="#4338CA" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 590.0 1665.8 L 580.0 1660.2 L 590.0 1654.8" fill="none" stroke="#4338CA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="576.5" cy="1660.2" r="3.1" fill="#F6F8FB" stroke="#4338CA" stroke-width="1.5"/>
+<circle cx="536.0" cy="1660.2" r="3.3" fill="#4338CA" stroke="#F6F8FB" stroke-width="1.4"/>
+<path d="M 536.0 1893.8 L 590.0 1893.8" fill="none" stroke="#4338CA" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 590.0 1899.2 L 580.0 1893.8 L 590.0 1888.2" fill="none" stroke="#4338CA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="576.5" cy="1893.8" r="3.1" fill="#F6F8FB" stroke="#4338CA" stroke-width="1.5"/>
+<path d="M 1028.0 216.0 L 1028.0 2100.8" fill="none" stroke="#F6F8FB" stroke-width="5.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1028.0 216.0 L 1028.0 2100.8" fill="none" stroke="#4338CA" stroke-width="1.90" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1028.0" cy="216.0" r="3.3" fill="#4338CA" stroke="#F6F8FB" stroke-width="1.4"/>
+<path d="M 1028.0 542.8 L 1084.0 542.8" fill="none" stroke="#4338CA" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<path d="M 1084.0 548.2 L 1074.0 542.8 L 1084.0 537.2" fill="none" stroke="#4338CA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1070.5" cy="542.8" r="3.1" fill="#F6F8FB" stroke="#4338CA" stroke-width="1.5"/>
+<circle cx="1028.0" cy="542.8" r="3.3" fill="#4338CA" stroke="#F6F8FB" stroke-width="1.4"/>
+<path d="M 1028.0 1067.2 L 1084.0 1067.2" fill="none" stroke="#4338CA" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<path d="M 1084.0 1072.8 L 1074.0 1067.2 L 1084.0 1061.8" fill="none" stroke="#4338CA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1070.5" cy="1067.2" r="3.1" fill="#F6F8FB" stroke="#4338CA" stroke-width="1.5"/>
+<circle cx="1028.0" cy="1067.2" r="3.3" fill="#4338CA" stroke="#F6F8FB" stroke-width="1.4"/>
+<path d="M 1028.0 1787.2 L 1084.0 1787.2" fill="none" stroke="#4338CA" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1084.0 1792.8 L 1074.0 1787.2 L 1084.0 1781.8" fill="none" stroke="#4338CA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1070.5" cy="1787.2" r="3.1" fill="#F6F8FB" stroke="#4338CA" stroke-width="1.5"/>
+<circle cx="1028.0" cy="1787.2" r="3.3" fill="#4338CA" stroke="#F6F8FB" stroke-width="1.4"/>
+<path d="M 1028.0 2100.8 L 1084.0 2100.8" fill="none" stroke="#4338CA" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1084.0 2106.2 L 1074.0 2100.8 L 1084.0 2095.2" fill="none" stroke="#4338CA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1070.5" cy="2100.8" r="3.1" fill="#F6F8FB" stroke="#4338CA" stroke-width="1.5"/>
+<path d="M 1538.0 216.0 L 1538.0 349.2 Q 1538.0 356.2 1545.0 356.2 L 1584.0 356.2" fill="none" stroke="#F6F8FB" stroke-width="5.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1538.0 216.0 L 1538.0 349.2 Q 1538.0 356.2 1545.0 356.2 L 1584.0 356.2" fill="none" stroke="#4338CA" stroke-width="1.90" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1584.0 361.8 L 1574.0 356.2 L 1584.0 350.8" fill="none" stroke="#4338CA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1570.5" cy="356.2" r="3.1" fill="#F6F8FB" stroke="#4338CA" stroke-width="1.5"/>
+<path d="M 96.0 375.8 L 73.0 375.8 Q 66.0 375.8 66.0 368.8 L 66.0 349.8 Q 66.0 342.8 73.0 342.8 L 96.0 342.8" fill="none" stroke="#F6F8FB" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 96.0 375.8 L 73.0 375.8 Q 66.0 375.8 66.0 368.8 L 66.0 349.8 Q 66.0 342.8 73.0 342.8 L 96.0 342.8" fill="none" stroke="#1D4ED8" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<path d="M 96.0 381.2 L 86.0 375.8 L 96.0 370.2" fill="none" stroke="#1D4ED8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="82.5" cy="375.8" r="3.1" fill="#F6F8FB" stroke="#1D4ED8" stroke-width="1.5"/>
+<line x1="90.5" y1="347.9" x2="90.5" y2="337.6" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="84.5" cy="342.8" r="3.1" fill="#F6F8FB" stroke="#1D4ED8" stroke-width="1.5"/>
+<path d="M 96.0 769.2 L 49.0 769.2 Q 42.0 769.2 42.0 762.2 L 42.0 340.8 Q 42.0 333.8 49.0 333.8 L 96.0 333.8" fill="none" stroke="#F6F8FB" stroke-width="5.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 96.0 769.2 L 49.0 769.2 Q 42.0 769.2 42.0 762.2 L 42.0 340.8 Q 42.0 333.8 49.0 333.8 L 96.0 333.8" fill="none" stroke="#1D4ED8" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 96.0 949.8 L 49.0 949.8 Q 42.0 949.8 42.0 942.8 L 42.0 769.2" fill="none" stroke="#F6F8FB" stroke-width="5.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 96.0 949.8 L 49.0 949.8 Q 42.0 949.8 42.0 942.8 L 42.0 769.2" fill="none" stroke="#1D4ED8" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="42.0" cy="769.2" r="3.3" fill="#1D4ED8" stroke="#F6F8FB" stroke-width="1.4"/>
+<path d="M 96.0 774.8 L 86.0 769.2 L 96.0 763.8" fill="none" stroke="#1D4ED8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="82.5" cy="769.2" r="3.1" fill="#F6F8FB" stroke="#1D4ED8" stroke-width="1.5"/>
+<path d="M 96.0 955.2 L 86.0 949.8 L 96.0 944.2" fill="none" stroke="#1D4ED8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="82.5" cy="949.8" r="3.1" fill="#F6F8FB" stroke="#1D4ED8" stroke-width="1.5"/>
+<line x1="90.5" y1="338.9" x2="90.5" y2="328.6" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="86.5" y1="338.9" x2="86.5" y2="328.6" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M 96.0 788.8 L 31.0 788.8 Q 24.0 788.8 24.0 781.8 L 24.0 340.8 Q 24.0 333.8 31.0 333.8 L 42.0 333.8" fill="none" stroke="#F6F8FB" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 96.0 788.8 L 31.0 788.8 Q 24.0 788.8 24.0 781.8 L 24.0 340.8 Q 24.0 333.8 31.0 333.8 L 42.0 333.8" fill="none" stroke="#1D4ED8" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<circle cx="42.0" cy="333.8" r="3.3" fill="#1D4ED8" stroke="#F6F8FB" stroke-width="1.4"/>
+<path d="M 96.0 794.2 L 86.0 788.8 L 96.0 783.2" fill="none" stroke="#1D4ED8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="82.5" cy="788.8" r="3.1" fill="#F6F8FB" stroke="#1D4ED8" stroke-width="1.5"/>
+<path d="M 186.0 1157.5 L 186.0 1185.5" fill="none" stroke="#F6F8FB" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 186.0 1157.5 L 186.0 1185.5" fill="none" stroke="#1D4ED8" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="191.2" y1="1163.0" x2="180.8" y2="1163.0" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="191.2" y1="1167.0" x2="180.8" y2="1167.0" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M 180.5 1185.5 L 186.0 1175.5 L 191.5 1185.5" fill="none" stroke="#1D4ED8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="186.0" cy="1172.0" r="3.1" fill="#F6F8FB" stroke="#1D4ED8" stroke-width="1.5"/>
+<path d="M 590.0 375.8 L 569.0 375.8 Q 562.0 375.8 562.0 368.8 L 562.0 355.8 Q 562.0 348.8 555.0 348.8 L 482.0 348.8" fill="none" stroke="#F6F8FB" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 590.0 375.8 L 569.0 375.8 Q 562.0 375.8 562.0 368.8 L 562.0 355.8 Q 562.0 348.8 555.0 348.8 L 482.0 348.8" fill="none" stroke="#1D4ED8" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<path d="M 590.0 381.2 L 580.0 375.8 L 590.0 370.2" fill="none" stroke="#1D4ED8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="576.5" cy="375.8" r="3.1" fill="#F6F8FB" stroke="#1D4ED8" stroke-width="1.5"/>
+<line x1="487.5" y1="343.6" x2="487.5" y2="353.9" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="493.5" cy="348.8" r="3.1" fill="#F6F8FB" stroke="#1D4ED8" stroke-width="1.5"/>
+<path d="M 1584.0 1019.8 L 1523.0 1019.8 Q 1516.0 1019.8 1516.0 1012.8 L 1516.0 193.0 Q 1516.0 186.0 1509.0 186.0 L 321.0 186.0 Q 314.0 186.0 314.0 193.0 L 314.0 296.0" fill="none" stroke="#F6F8FB" stroke-width="5.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1584.0 1019.8 L 1523.0 1019.8 Q 1516.0 1019.8 1516.0 1012.8 L 1516.0 193.0 Q 1516.0 186.0 1509.0 186.0 L 321.0 186.0 Q 314.0 186.0 314.0 193.0 L 314.0 296.0" fill="none" stroke="#1D4ED8" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<path d="M 1584.0 1025.2 L 1574.0 1019.8 L 1584.0 1014.2" fill="none" stroke="#1D4ED8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1570.5" cy="1019.8" r="3.1" fill="#F6F8FB" stroke="#1D4ED8" stroke-width="1.5"/>
+<line x1="308.8" y1="290.5" x2="319.2" y2="290.5" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="314.0" cy="284.5" r="3.1" fill="#F6F8FB" stroke="#1D4ED8" stroke-width="1.5"/>
+<path d="M 680.0 2043.0 L 680.0 2077.0" fill="none" stroke="#F6F8FB" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 680.0 2043.0 L 680.0 2077.0" fill="none" stroke="#6D28D9" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="685.2" y1="2048.5" x2="674.8" y2="2048.5" stroke="#6D28D9" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="685.2" y1="2052.5" x2="674.8" y2="2052.5" stroke="#6D28D9" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M 674.5 2077.0 L 680.0 2067.0 L 685.5 2077.0" fill="none" stroke="#6D28D9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="680.0" cy="2063.5" r="3.1" fill="#F6F8FB" stroke="#6D28D9" stroke-width="1.5"/>
+<path d="M 1970.0 823.8 L 1991.0 823.8 Q 1998.0 823.8 1998.0 816.8 L 1998.0 343.8 Q 1998.0 336.8 1991.0 336.8 L 1970.0 336.8" fill="none" stroke="#F6F8FB" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1970.0 823.8 L 1991.0 823.8 Q 1998.0 823.8 1998.0 816.8 L 1998.0 343.8 Q 1998.0 336.8 1991.0 336.8 L 1970.0 336.8" fill="none" stroke="#047857" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1970.0 818.2 L 1980.0 823.8 L 1970.0 829.2" fill="none" stroke="#047857" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1983.5" cy="823.8" r="3.1" fill="#F6F8FB" stroke="#047857" stroke-width="1.5"/>
+<line x1="1975.5" y1="331.6" x2="1975.5" y2="341.9" stroke="#047857" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1979.5" y1="331.6" x2="1979.5" y2="341.9" stroke="#047857" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M 1970.0 1000.2 L 2009.0 1000.2 Q 2016.0 1000.2 2016.0 993.2 L 2016.0 337.8 Q 2016.0 330.8 2009.0 330.8 L 1970.0 330.8" fill="none" stroke="#F6F8FB" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1970.0 1000.2 L 2009.0 1000.2 Q 2016.0 1000.2 2016.0 993.2 L 2016.0 337.8 Q 2016.0 330.8 2009.0 330.8 L 1970.0 330.8" fill="none" stroke="#047857" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1970.0 994.8 L 1980.0 1000.2 L 1970.0 1005.8" fill="none" stroke="#047857" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1983.5" cy="1000.2" r="3.1" fill="#F6F8FB" stroke="#047857" stroke-width="1.5"/>
+<path d="M 1470.0 1106.2 L 1554.0 1106.2 L 1554.0 1106.0 L 2036.0 1106.0" fill="none" stroke="#F6F8FB" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1470.0 1106.2 L 1554.0 1106.2 L 1554.0 1106.0 L 2036.0 1106.0" fill="none" stroke="#0D9488" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<line x1="1475.5" y1="1101.0" x2="1475.5" y2="1111.5" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="1481.5" cy="1106.2" r="3.1" fill="#F6F8FB" stroke="#0D9488" stroke-width="1.5"/>
+<path d="M 1554.0 1106.0 L 1554.0 382.8 Q 1554.0 375.8 1561.0 375.8 L 1584.0 375.8" fill="none" stroke="#F6F8FB" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1554.0 1106.0 L 1554.0 382.8 Q 1554.0 375.8 1561.0 375.8 L 1584.0 375.8" fill="none" stroke="#0D9488" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<path d="M 1584.0 381.2 L 1574.0 375.8 L 1584.0 370.2" fill="none" stroke="#0D9488" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1570.5" cy="375.8" r="3.1" fill="#F6F8FB" stroke="#0D9488" stroke-width="1.5"/>
+<circle cx="1554.0" cy="1106.0" r="3.3" fill="#0D9488" stroke="#F6F8FB" stroke-width="1.4"/>
+<path d="M 1554.0 1106.0 L 1554.0 1464.8 Q 1554.0 1471.8 1561.0 1471.8 L 1584.0 1471.8" fill="none" stroke="#0D9488" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<path d="M 1554.0 1199.2 L 1584.0 1199.2" fill="none" stroke="#0D9488" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<path d="M 1584.0 1204.8 L 1574.0 1199.2 L 1584.0 1193.8" fill="none" stroke="#0D9488" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1570.5" cy="1199.2" r="3.1" fill="#F6F8FB" stroke="#0D9488" stroke-width="1.5"/>
+<path d="M 1584.0 1477.2 L 1574.0 1471.8 L 1584.0 1466.2" fill="none" stroke="#0D9488" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1570.5" cy="1471.8" r="3.1" fill="#F6F8FB" stroke="#0D9488" stroke-width="1.5"/>
+<circle cx="1554.0" cy="1199.2" r="3.3" fill="#0D9488" stroke="#F6F8FB" stroke-width="1.4"/>
+<path d="M 2036.0 1106.0 L 2036.0 1106.2 L 2096.0 1106.2" fill="none" stroke="#F6F8FB" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 2036.0 1106.0 L 2036.0 1106.2 L 2096.0 1106.2" fill="none" stroke="#0D9488" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<path d="M 2096.0 1111.8 L 2086.0 1106.2 L 2096.0 1100.8" fill="none" stroke="#0D9488" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="2082.5" cy="1106.2" r="3.1" fill="#F6F8FB" stroke="#0D9488" stroke-width="1.5"/>
+<path d="M 1704.0 1679.5 L 1704.0 1715.5" fill="none" stroke="#047857" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<path d="M 1709.5 1679.5 L 1704.0 1689.5 L 1698.5 1679.5" fill="none" stroke="#047857" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1704.0" cy="1693.0" r="3.1" fill="#F6F8FB" stroke="#047857" stroke-width="1.5"/>
+<line x1="1698.8" y1="1710.0" x2="1709.2" y2="1710.0" stroke="#047857" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="1704.0" cy="1704.0" r="3.1" fill="#F6F8FB" stroke="#047857" stroke-width="1.5"/>
+<g><rect x="747.4" y="178.0" width="385.2" height="16" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.1"/><text x="940.0" y="189.4" text-anchor="middle" font-family="Noto Sans, Liberation Sans, sans-serif" font-size="9.5" font-weight="600" fill="#1E40AF">pr_work_item.work_item_id → work_item.id  (logical, 7/7 matched)</text></g>
+<g><rect x="657.7" y="208.0" width="344.6" height="16" rx="8" fill="#FFFFFF" stroke="#4338CA" stroke-width="1.1"/><text x="830.0" y="219.4" text-anchor="middle" font-family="Noto Sans, Liberation Sans, sans-serif" font-size="9.5" font-weight="600" fill="#3730A3">team.team_key  (12 declared FKs solid · 3 logical dashed)</text></g>
+<g><rect x="1624.7" y="1098.0" width="402.6" height="16" rx="8" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.1"/><text x="1826.0" y="1109.4" text-anchor="middle" font-family="Noto Sans, Liberation Sans, sans-serif" font-size="9.5" font-weight="600" fill="#0F766E">team_repo.repo (logical: 2/2 PR · 2/20 commit/merged · 2/2 copilot)</text></g>
+<g><rect x="534.7" y="389.8" width="54.6" height="16" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.1"/><text x="562.0" y="401.1" text-anchor="middle" font-family="Noto Sans, Liberation Sans, sans-serif" font-size="9.5" font-weight="600" fill="#1E40AF">item_id</text></g>
+<g><rect x="200.2" y="1163.5" width="83.6" height="16" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.1"/><text x="242.0" y="1174.9" text-anchor="middle" font-family="Noto Sans, Liberation Sans, sans-serif" font-size="9.5" font-weight="600" fill="#1E40AF">flow_id (FK)</text></g>
+<g><rect x="687.7" y="2052.0" width="112.6" height="16" rx="8" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.1"/><text x="744.0" y="2063.4" text-anchor="middle" font-family="Noto Sans, Liberation Sans, sans-serif" font-size="9.5" font-weight="600" fill="#5B21B6">adherence_id (FK)</text></g>
+<g><rect x="1717.8" y="1689.5" width="176.4" height="16" rx="8" fill="#FFFFFF" stroke="#047857" stroke-width="1.1"/><text x="1806.0" y="1700.9" text-anchor="middle" font-family="Noto Sans, Liberation Sans, sans-serif" font-size="9.5" font-weight="600" fill="#047857">backfill author_matched_flag</text></g>
+<g><rect x="32.9" y="393.8" width="66.2" height="16" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.1"/><text x="66.0" y="405.1" text-anchor="middle" font-family="Noto Sans, Liberation Sans, sans-serif" font-size="9.5" font-weight="600" fill="#1E40AF">parent_id</text></g>
+
+    <g transform="translate(2096, 1637.0)">
+      <rect x="0" y="0" width="386" height="108" rx="10" fill="#FFF7ED" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="14" y="21" class="sans" font-size="11" font-weight="700" fill="#92400E">COPILOT COST GUARDRAIL (CRITICAL)</text>
+      <text x="14" y="40" class="sans" font-size="10.4" fill="#78350F">copilot_cost stores 6 overlapping breakdowns in 1 table:</text>
+      <text x="14" y="56" class="mono" font-size="9.6" fill="#92400E">date (36) · org_sprint (9) · sprint (3)</text>
+      <text x="14" y="71" class="mono" font-size="9.6" fill="#92400E">sprint_sku (12) · team_date (108) · team_sprint (9)</text>
+      <text x="14" y="91" class="sans" font-size="10.2" font-weight="700" fill="#991B1B">Each = $79,105.14 gross / $59,104.60 net → use v_cost_*</text>
+    </g>
+
+    <g transform="translate(96, 1896.5)">
+      <rect x="0" y="0" width="386" height="108" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <rect x="0" y="0" width="6" height="108" rx="3" fill="#D97706"/>
+      <text x="18" y="22" class="sans" font-size="11" font-weight="700" fill="#92400E">LOGICAL SPRINT CALENDAR LINK  [S]</text>
+      <text x="18" y="41" class="sans" font-size="10.4" fill="#334155">17 tables carry sprint_name and join logically to</text>
+      <text x="18" y="57" class="mono" font-size="10" fill="#0F172A">sprint.sprint_name (Sprint 22–25)</text>
+      <text x="18" y="75" class="sans" font-size="10.2" fill="#334155">work_item.current_sprint joins via v_work_item_sprint</text>
+      <text x="18" y="91" class="sans" font-size="10" fill="#B45309">(16 rows: 'Prodify' / 'Sprint 21' → valid_sprint NULL)</text>
+    </g>
+  </g>
+
+
+  <!-- Footer Summary Strip -->
+  <g transform="translate(28, 2354)">
+    <rect x="0" y="0" width="2510" height="148" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+    <rect x="0" y="0" width="2510" height="30" rx="12" fill="#F1F5F9"/>
+    <rect x="0" y="18" width="2510" height="12" fill="#F1F5F9"/>
+    <line x1="0" y1="30" x2="2510" y2="30" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="20" y="20" class="sans" font-size="11.5" font-weight="700" fill="#0F172A" letter-spacing="0.8">ANALYTICAL VIEWS (31 VIEWS — sql/views.sql)  &amp;  SCHEMA / DATA INTEGRITY NOTES</text>
+
+    <!-- Col A: Views by Role -->
+    <g transform="translate(22, 46)">
+      <text x="0" y="11" class="sans" font-size="11" font-weight="700" fill="#1E293B">Role-Specific &amp; Shared Views (0 empty, 0 errors)</text>
+      <text x="0" y="30" class="mono" font-size="10" fill="#4338CA">CXO (4)</text>
+      <text x="115" y="30" class="sans" font-size="10" fill="#334155">v_cxo_committed_vs_completed, v_cxo_delivery_health, v_cxo_backlog, v_cxo_copilot_cost</text>
+      <text x="0" y="47" class="mono" font-size="10" fill="#0369A1">PM (5)</text>
+      <text x="115" y="47" class="sans" font-size="10" fill="#334155">v_product_manager_features_vs_target, _releases, _backlog_health, _dependencies, _due_next_week</text>
+      <text x="0" y="64" class="mono" font-size="10" fill="#047857">DevOps (6)</text>
+      <text x="115" y="64" class="sans" font-size="10" fill="#334155">v_devops_prs, _pr_times, _commits_by_sprint, _flow_time, _copilot_usage, _copilot_cost</text>
+      <text x="0" y="81" class="mono" font-size="10" fill="#6D28D9">Scrum/Agile (10)</text>
+      <text x="115" y="81" class="sans" font-size="10" fill="#334155">v_scrum_master_* (5: sprint_items, burndown, stability, capacity, adherence) · v_agile_team_* (5, default MosaicHub)</text>
+      <text x="0" y="96" class="mono" font-size="10" fill="#B45309">Shared/Cost (6)</text>
+      <text x="115" y="96" class="sans" font-size="10" fill="#334155">v_week_window, v_source_freshness, v_work_item_sprint, v_cost_daily, v_cost_sprint, v_cost_team_sprint</text>
+    </g>
+
+    <!-- Divider -->
+    <line x1="1260" y1="42" x2="1260" y2="136" stroke="#E2E8F0" stroke-width="1.2"/>
+
+    <!-- Col B: Key Caveats -->
+    <g transform="translate(1284, 46)">
+      <text x="0" y="11" class="sans" font-size="11" font-weight="700" fill="#1E293B">Schema &amp; Data Integrity Notes</text>
+      <text x="0" y="30" class="sans" font-size="10.2" fill="#334155">• <tspan font-weight="600" fill="#0F172A">PRAGMA foreign_keys = OFF</tspan> in sql/schema.sql (all 17 declared FKs currently pass PRAGMA foreign_key_check with 0 violations).</text>
+      <text x="0" y="48" class="sans" font-size="10.2" fill="#334155">• <tspan font-weight="600" fill="#0F172A">Lineage columns</tspan> (source_file, source_sheet, source_row) exist on 31/33 tables (settings: none; source_freshness: source_file only).</text>
+      <text x="0" y="66" class="sans" font-size="10.2" fill="#334155">• <tspan font-weight="600" fill="#0F172A">Empty placeholders (0 rows):</tspan> persona_metric, flow_state_interval, adherence_violation — kept for future reloads; unused by views.</text>
+      <text x="0" y="84" class="sans" font-size="10.2" fill="#334155">• <tspan font-weight="600" fill="#0F172A">Active ETL audit (load_issue):</tspan> 18 unmapped commit repos · 11 teams org='Unknown' · 13 stability &amp; 6 committed_points mismatches · 3 orphan event items.</text>
+    </g>
+
+    <text x="2490" y="20" text-anchor="end" class="mono" font-size="9.8" fill="#64748B">Source: cleaned_data/newspaper.db + sql/schema.sql + sql/views.sql</text>
+  </g>
+</svg>

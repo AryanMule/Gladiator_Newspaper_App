@@ -3,3 +3,10 @@
 /backend/.env
 __pycache__/
 .venv/
+.env
+/backend/.private/
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.env.local
+.pytest_cache/
+*.py[cod]

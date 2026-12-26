@@ -22,6 +22,8 @@ class DatabasePaths(BaseSettings):
 class Settings(DatabasePaths):
     jwt_secret: SecretStr = SecretStr("")
     jwt_expire_minutes: PositiveInt = 60
+    cookie_secure: bool = False
+    vite_origin: str = "http://localhost:5173"
 
     @field_validator("jwt_secret")
     @classmethod

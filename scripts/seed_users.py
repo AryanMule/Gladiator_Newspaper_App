@@ -26,13 +26,16 @@ CREATE TABLE IF NOT EXISTS user_team (
     team_key TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS app_config (key TEXT PRIMARY KEY, value TEXT NOT NULL);
-INSERT OR IGNORE INTO app_config VALUES ('default_team','MosaicHub');
+INSERT OR IGNORE INTO app_config VALUES ('default_team','mosaichub');
 """
 
 
-def synchronize(db, accounts):
+def synchronize(db, accounts, teams):
     db.execute("PRAGMA foreign_keys=ON")
     db.executescript(SCHEMA)
+    default = db.execute("SELECT value FROM app_config WHERE key='default_team'").fetchone()[0]
+    if default not in teams:
+        raise SystemExit("Invalid app_config default_team: expected an exact team_key.")
     existing = dict(db.execute("SELECT username, is_active FROM users"))
     disabled = 0
     for name, active in existing.items():
@@ -68,11 +71,12 @@ def main():
     for protected in (paths.newspaper_db_path, ROOT / "cleaned_data/newspaper.db", args.seed):
         if target == protected.resolve() or (target.exists() and target.samefile(protected)):
             parser.error("Auth database must be separate from the newspaper and seed.")
+    teams = team_keys(paths.newspaper_db_path)
     lines = args.seed.read_text(encoding="utf-8").splitlines()
-    accounts = read_accounts(lines, teams=team_keys(paths.newspaper_db_path))
+    accounts = read_accounts(lines, teams=teams)
     os.umask(0o077)
     with closing(sqlite3.connect(target)) as db, db:
-        created, updated, disabled, total = synchronize(db, accounts)
+        created, updated, disabled, total = synchronize(db, accounts, teams)
     print(f"created={created} updated={updated} disabled={disabled} total={total}")
 
 

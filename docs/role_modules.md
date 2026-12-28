@@ -10,7 +10,7 @@ The project keeps one shared data layer and one authenticated newspaper endpoint
 | Scrum Master | `frontend/src/pages/scrum_master/Page.jsx` | `backend/app/roles/scrum_master.py` |
 | Agile Team | `frontend/src/pages/agile_team/Page.jsx` | `backend/app/roles/agile_team.py` |
 
-The frontend pages own role labels and reader guide text. The shared `Newspaper.jsx`, `FrontPage.jsx`, `ReaderTools.jsx`, and `RoleDesk.jsx` components continue to render the newspaper and its controls. Routes in `main.jsx` select the corresponding page and enforce the existing role guard.
+The frontend pages own role labels and reader guide text. `frontend/src/pages/SharedNewspaperLayout.jsx` loads the authorized edition and assembles the page for all roles. `frontend/src/pages/LoginPage.jsx` contains sign-in. Reusable UI lives in `frontend/src/components/`, including the front page, charts, team picker, edition, source dialog, coverage banner, reader tools and site header. Routes in `main.jsx` select the corresponding page and enforce the existing role guard.
 
 The backend modules own the order and selection of metrics for each role. `backend/app/services/sections.py` contains calculations shared across roles. `backend/app/services/newspaper.py` loads the authorized views and dispatches to the role module. `backend/app/router.py` keeps the existing `/newspaper/me` route, which chooses the role from the authenticated user. Authentication, team resolution, source lookup, export, and the SQLite reporting views remain shared.
 

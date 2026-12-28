@@ -1,6 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react'
 import {ArrowUpRight, BookOpen, Download, X} from 'lucide-react'
-import {roles, useAuth} from './auth'
+import {roles, useAuth} from '../auth'
 import {explain, number} from './FrontPage'
 import './readerTools.css'
 

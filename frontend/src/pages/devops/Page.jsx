@@ -1,5 +1,5 @@
 import React from "react"
-import Newspaper from "../../Newspaper"
+import SharedNewspaperLayout from "../SharedNewspaperLayout"
 
 const presentation = {
   role: "devops",
@@ -9,5 +9,5 @@ const presentation = {
 }
 
 export default function Page() {
-  return <Newspaper presentation={presentation}/>
+  return <SharedNewspaperLayout presentation={presentation}/>
 }
